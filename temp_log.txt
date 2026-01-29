@@ -1,0 +1,1446 @@
+2026-01-29 00:00:01.103 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:00:01.106 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:00:03.148 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:00:03.152 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:00:03.152 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:01:03.163 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:01:03.164 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:01:05.207 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:01:05.207 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:01:05.208 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:02:05.221 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:02:05.222 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:02:07.249 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:02:07.251 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:02:07.251 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:03:07.263 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:03:07.264 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:03:09.310 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:03:09.311 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:03:09.311 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:04:09.322 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:04:09.322 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:04:11.338 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:04:11.339 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:04:11.339 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:05:11.344 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:05:11.345 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:05:13.387 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:05:13.388 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:05:13.389 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:06:13.401 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:06:13.402 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:06:15.435 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:06:15.436 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:06:15.436 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:07:15.438 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:07:15.439 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:07:17.497 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:07:17.498 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:07:17.498 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:08:17.504 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:08:17.504 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:08:19.551 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:08:19.551 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:08:19.551 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:09:19.561 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:09:19.561 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:09:21.598 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:09:21.599 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:09:21.599 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:10:21.601 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:10:21.602 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:10:23.661 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:10:23.662 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:10:23.662 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:11:23.675 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:11:23.675 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:11:25.714 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:11:25.716 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:11:25.716 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:12:25.717 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:12:25.718 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:12:27.753 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:12:27.754 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:12:27.754 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:13:27.759 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:13:27.759 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:13:29.809 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:13:29.810 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:13:29.810 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:14:29.822 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:14:29.822 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:14:31.875 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:14:31.876 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:14:31.876 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:15:31.881 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:15:31.882 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:15:33.941 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:15:33.942 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:15:33.942 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:16:33.957 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:16:33.957 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:16:36.001 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:16:36.002 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:16:36.002 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:17:36.006 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:17:36.007 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:17:38.068 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:17:38.068 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:17:38.068 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:18:38.074 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:18:38.074 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:18:40.122 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:18:40.122 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:18:40.122 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:19:40.127 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:19:40.128 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:19:42.168 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:19:42.170 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:19:42.170 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:20:42.172 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:20:42.173 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:20:44.234 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:20:44.235 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:20:44.235 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:21:44.241 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:21:44.241 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:21:46.288 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:21:46.290 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:21:46.290 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:22:46.298 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:22:46.298 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:22:48.348 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:22:48.348 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:22:48.348 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:23:48.359 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:23:48.359 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:23:50.412 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:23:50.413 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:23:50.413 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:24:50.427 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:24:50.428 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:24:52.483 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:24:52.484 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:24:52.484 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:25:52.491 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:25:52.492 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:25:54.535 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:25:54.535 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:25:54.535 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:26:54.540 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:26:54.541 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:26:56.584 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:26:56.585 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:26:56.585 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:27:56.598 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:27:56.599 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:27:58.641 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:27:58.642 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:27:58.642 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:28:58.643 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:28:58.643 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:29:00.699 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:29:00.700 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:29:00.700 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:30:00.710 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:30:00.710 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:30:02.755 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:30:02.756 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:30:02.756 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:31:02.756 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:31:02.757 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:31:04.802 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:31:04.803 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:31:04.803 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:32:04.819 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:32:04.819 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:32:06.872 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:32:06.873 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:32:06.873 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:33:06.879 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:33:06.879 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:33:08.900 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:33:08.900 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:33:08.900 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:34:08.904 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:34:08.905 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:34:10.950 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:34:10.952 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:34:10.952 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:35:10.961 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:35:10.962 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:35:13.018 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:35:13.019 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:35:13.019 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:36:13.034 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:36:13.034 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:36:15.090 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:36:15.091 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:36:15.091 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:37:15.104 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:37:15.104 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:37:17.151 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:37:17.152 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:37:17.152 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:38:17.157 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:38:17.158 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:38:19.199 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:38:19.200 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:38:19.200 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:39:19.210 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:39:19.210 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:39:40.253 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10060): A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:39:40.254 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:39:40.254 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:40:40.268 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:40:40.268 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:40:42.311 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:40:42.312 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:40:42.312 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:41:42.327 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:41:42.327 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:41:44.357 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:41:44.358 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:41:44.358 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:42:44.368 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:42:44.369 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:42:46.418 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:42:46.419 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:42:46.419 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:43:46.427 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:43:46.427 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:43:48.483 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:43:48.483 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:43:48.483 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:44:48.494 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:44:48.494 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:44:50.549 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:44:50.550 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:44:50.550 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:45:50.552 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:45:50.553 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:45:52.595 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:45:52.596 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:45:52.596 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:46:52.607 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:46:52.607 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:46:54.653 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:46:54.654 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:46:54.654 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:47:54.656 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:47:54.657 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:47:56.689 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:47:56.690 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:47:56.690 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:48:56.698 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:48:56.698 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:48:58.741 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:48:58.742 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:48:58.742 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:49:58.744 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:49:58.744 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:50:00.795 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:50:00.798 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:50:00.798 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:51:00.801 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:51:00.801 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:51:02.859 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:51:02.859 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:51:02.859 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:52:02.862 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:52:02.863 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:52:04.926 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:52:04.926 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:52:04.926 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:53:04.933 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:53:04.933 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:53:06.991 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:53:06.991 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:53:06.991 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:54:07.005 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:54:07.006 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:54:09.046 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:54:09.047 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:54:09.047 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:55:09.051 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:55:09.051 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:55:11.096 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:55:11.097 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:55:11.097 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:56:11.100 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:56:11.101 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:56:13.150 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:56:13.151 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:56:13.151 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:57:13.163 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:57:13.163 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:57:15.207 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:57:15.209 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:57:15.209 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:58:15.222 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:58:15.222 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:58:17.275 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:58:17.276 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:58:17.276 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 00:59:17.280 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 00:59:17.280 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 00:59:19.336 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 00:59:19.337 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 00:59:19.337 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 01:00:19.340 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 01:00:19.341 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 01:00:21.385 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 01:00:21.386 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 01:00:21.386 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 01:01:21.391 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 01:01:21.392 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 01:01:23.450 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 01:01:23.451 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 01:01:23.451 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 01:02:23.465 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 01:02:23.465 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 01:02:25.505 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 01:02:25.506 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 01:02:25.506 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 01:03:25.521 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 01:03:25.521 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 01:03:27.557 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 01:03:27.558 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 01:03:27.558 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 01:04:27.562 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 01:04:27.562 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 01:04:29.582 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 01:04:29.585 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 01:04:29.585 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 01:05:29.594 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 01:05:29.594 +07:00 [INF] Connecting to server: http://192.168.1.247:5000
+2026-01-29 01:05:31.627 +07:00 [ERR] ✗ Failed to connect to server: http://192.168.1.247:5000
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (192.168.1.247:5000)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at UsbBlockingService.Infrastructure.Network.ApiClient.LoginAsync(String agentId, String password, String machineName, String ipAddress) in C:\SECURITY\UsbBlockingService\Infrastructure\Network\ApiClient.cs:line 51
+2026-01-29 01:05:31.629 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 01:05:31.629 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 01:06:07.576 +07:00 [INF] Application is shutting down...
+2026-01-29 01:06:07.577 +07:00 [INF] Service is stopping...
+2026-01-29 01:06:07.579 +07:00 [INF] WMI USB Detector stopped
+2026-01-29 01:06:07.580 +07:00 [INF] Named Pipe Server stopped
+2026-01-29 01:06:07.580 +07:00 [INF] USB Management Service stopped
+2026-01-29 01:06:07.582 +07:00 [INF] WMI USB Detector stopped
+2026-01-29 14:51:40.416 +07:00 [INF] ═══════════════════════════════════════════════════════════
+2026-01-29 14:51:40.448 +07:00 [INF]   USB BLOCKING SERVICE - Initializing...
+2026-01-29 14:51:40.448 +07:00 [INF] ═══════════════════════════════════════════════════════════
+2026-01-29 14:51:40.485 +07:00 [INF] ╔════════════════════════════════════════════════════════════╗
+2026-01-29 14:51:40.486 +07:00 [INF] ║       USB BLOCKING SERVICE - Enterprise Security          ║
+2026-01-29 14:51:40.486 +07:00 [INF] ║             Starting Windows Service...                   ║
+2026-01-29 14:51:40.486 +07:00 [INF] ╚════════════════════════════════════════════════════════════╝
+2026-01-29 14:51:40.534 +07:00 [INF] ✓ SQLite Whitelist database initialized: C:\ProgramData\UsbBlockingService\whitelist.db
+2026-01-29 14:51:40.537 +07:00 [INF] ✓ USB Log database initialized
+2026-01-29 14:51:40.542 +07:00 [INF] Connecting to server: http://127.0.0.1:5000
+2026-01-29 14:51:40.569 +07:00 [INF] Application started. Hosting environment: Production; Content root path: C:\Program Files\UsbBlocking\Service\
+2026-01-29 14:51:40.596 +07:00 [WRN] ✗ Login failed: "Unauthorized"
+2026-01-29 14:51:40.598 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 14:51:40.598 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 14:51:40.599 +07:00 [INF] ═══════════════════════════════════════════════════════════
+2026-01-29 14:51:40.599 +07:00 [INF]   USB BLOCKING SERVICE - Starting...
+2026-01-29 14:51:40.599 +07:00 [INF] ═══════════════════════════════════════════════════════════
+2026-01-29 14:51:40.600 +07:00 [INF] ✓ Named Pipe Server started on: UsbBlockingServicePipe
+2026-01-29 14:51:40.651 +07:00 [INF] Found 0 existing USB devices
+2026-01-29 14:51:40.699 +07:00 [INF] ✓ WMI USB Detector started - Listening for USB events
+2026-01-29 14:51:40.699 +07:00 [INF] ✓ USB Management Service started successfully!
+2026-01-29 14:51:40.699 +07:00 [INF] ═══════════════════════════════════════════════════════════
+2026-01-29 14:51:40.699 +07:00 [INF]   SERVICE IS NOW RUNNING
+2026-01-29 14:51:40.699 +07:00 [INF]   Machine: LAPTOP-LO8CF4TD
+2026-01-29 14:51:40.699 +07:00 [INF]   Server: http://127.0.0.1:5000
+2026-01-29 14:51:40.699 +07:00 [INF] ═══════════════════════════════════════════════════════════
+2026-01-29 14:51:43.804 +07:00 [INF] ✓ Tray App connected! Total clients: 1
+2026-01-29 14:52:40.701 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 14:52:40.702 +07:00 [INF] Connecting to server: http://127.0.0.1:5000
+2026-01-29 14:52:40.704 +07:00 [WRN] ✗ Login failed: "Unauthorized"
+2026-01-29 14:52:40.704 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 14:52:40.704 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 14:53:40.719 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 14:53:40.719 +07:00 [INF] Connecting to server: http://127.0.0.1:5000
+2026-01-29 14:53:40.721 +07:00 [WRN] ✗ Login failed: "Unauthorized"
+2026-01-29 14:53:40.721 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 14:53:40.721 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 14:54:40.731 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 14:54:40.731 +07:00 [INF] Connecting to server: http://127.0.0.1:5000
+2026-01-29 14:54:40.734 +07:00 [WRN] ✗ Login failed: "Unauthorized"
+2026-01-29 14:54:40.734 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 14:54:40.734 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 14:55:18.106 +07:00 [INF] Application is shutting down...
+2026-01-29 14:55:18.109 +07:00 [INF] Service is stopping...
+2026-01-29 14:55:18.111 +07:00 [INF] WMI USB Detector stopped
+2026-01-29 14:55:18.114 +07:00 [INF] Named Pipe Server stopped
+2026-01-29 14:55:18.114 +07:00 [INF] USB Management Service stopped
+2026-01-29 14:55:18.116 +07:00 [INF] WMI USB Detector stopped
+2026-01-29 14:55:20.704 +07:00 [INF] ═══════════════════════════════════════════════════════════
+2026-01-29 14:55:20.732 +07:00 [INF]   USB BLOCKING SERVICE - Initializing...
+2026-01-29 14:55:20.732 +07:00 [INF] ═══════════════════════════════════════════════════════════
+2026-01-29 14:55:20.768 +07:00 [INF] ╔════════════════════════════════════════════════════════════╗
+2026-01-29 14:55:20.768 +07:00 [INF] ║       USB BLOCKING SERVICE - Enterprise Security          ║
+2026-01-29 14:55:20.768 +07:00 [INF] ║             Starting Windows Service...                   ║
+2026-01-29 14:55:20.768 +07:00 [INF] ╚════════════════════════════════════════════════════════════╝
+2026-01-29 14:55:20.778 +07:00 [INF] ✓ SQLite Whitelist database initialized: C:\ProgramData\UsbBlockingService\whitelist.db
+2026-01-29 14:55:20.780 +07:00 [INF] ✓ USB Log database initialized
+2026-01-29 14:55:20.785 +07:00 [INF] Connecting to server: http://127.0.0.1:5000
+2026-01-29 14:55:20.811 +07:00 [INF] Application started. Hosting environment: Production; Content root path: C:\Program Files\UsbBlocking\Service\
+2026-01-29 14:55:20.821 +07:00 [WRN] ✗ Login failed: "Unauthorized"
+2026-01-29 14:55:20.821 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 14:55:20.821 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 14:55:20.821 +07:00 [INF] ═══════════════════════════════════════════════════════════
+2026-01-29 14:55:20.821 +07:00 [INF]   USB BLOCKING SERVICE - Starting...
+2026-01-29 14:55:20.821 +07:00 [INF] ═══════════════════════════════════════════════════════════
+2026-01-29 14:55:20.822 +07:00 [INF] ✓ Named Pipe Server started on: UsbBlockingServicePipe
+2026-01-29 14:55:20.875 +07:00 [INF] Found 0 existing USB devices
+2026-01-29 14:55:20.932 +07:00 [INF] ✓ WMI USB Detector started - Listening for USB events
+2026-01-29 14:55:20.933 +07:00 [INF] ✓ USB Management Service started successfully!
+2026-01-29 14:55:20.933 +07:00 [INF] ═══════════════════════════════════════════════════════════
+2026-01-29 14:55:20.933 +07:00 [INF]   SERVICE IS NOW RUNNING
+2026-01-29 14:55:20.933 +07:00 [INF]   Machine: LAPTOP-LO8CF4TD
+2026-01-29 14:55:20.933 +07:00 [INF]   Server: http://127.0.0.1:5000
+2026-01-29 14:55:20.933 +07:00 [INF] ═══════════════════════════════════════════════════════════
+2026-01-29 14:55:23.000 +07:00 [INF] ✓ Tray App connected! Total clients: 1
+2026-01-29 14:56:20.944 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 14:56:20.944 +07:00 [INF] Connecting to server: http://127.0.0.1:5000
+2026-01-29 14:56:20.947 +07:00 [WRN] ✗ Login failed: "Unauthorized"
+2026-01-29 14:56:20.947 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 14:56:20.947 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 14:57:20.952 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 14:57:20.952 +07:00 [INF] Connecting to server: http://127.0.0.1:5000
+2026-01-29 14:57:20.954 +07:00 [WRN] ✗ Login failed: "Unauthorized"
+2026-01-29 14:57:20.954 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 14:57:20.954 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 14:58:20.962 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 14:58:20.962 +07:00 [INF] Connecting to server: http://127.0.0.1:5000
+2026-01-29 14:58:20.964 +07:00 [WRN] ✗ Login failed: "Unauthorized"
+2026-01-29 14:58:20.965 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 14:58:20.965 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 14:59:20.971 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 14:59:20.971 +07:00 [INF] Connecting to server: http://127.0.0.1:5000
+2026-01-29 14:59:20.973 +07:00 [WRN] ✗ Login failed: "Unauthorized"
+2026-01-29 14:59:20.973 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 14:59:20.973 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 15:00:20.985 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 15:00:20.985 +07:00 [INF] Connecting to server: http://127.0.0.1:5000
+2026-01-29 15:00:20.987 +07:00 [WRN] ✗ Login failed: "Unauthorized"
+2026-01-29 15:00:20.987 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 15:00:20.987 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 15:01:20.996 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 15:01:20.997 +07:00 [INF] Connecting to server: http://127.0.0.1:5000
+2026-01-29 15:01:21.000 +07:00 [WRN] ✗ Login failed: "Unauthorized"
+2026-01-29 15:01:21.000 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 15:01:21.000 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 15:02:21.012 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 15:02:21.013 +07:00 [INF] Connecting to server: http://127.0.0.1:5000
+2026-01-29 15:02:21.014 +07:00 [WRN] ✗ Login failed: "Unauthorized"
+2026-01-29 15:02:21.014 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 15:02:21.014 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 15:03:21.022 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 15:03:21.023 +07:00 [INF] Connecting to server: http://127.0.0.1:5000
+2026-01-29 15:03:21.024 +07:00 [WRN] ✗ Login failed: "Unauthorized"
+2026-01-29 15:03:21.025 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 15:03:21.025 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 15:04:21.027 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 15:04:21.027 +07:00 [INF] Connecting to server: http://127.0.0.1:5000
+2026-01-29 15:04:21.029 +07:00 [WRN] ✗ Login failed: "Unauthorized"
+2026-01-29 15:04:21.029 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 15:04:21.029 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 15:05:21.035 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 15:05:21.035 +07:00 [INF] Connecting to server: http://127.0.0.1:5000
+2026-01-29 15:05:21.038 +07:00 [WRN] ✗ Login failed: "Unauthorized"
+2026-01-29 15:05:21.038 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 15:05:21.038 +07:00 [WRN] USB blocking will still work using local whitelist.
+2026-01-29 15:06:21.053 +07:00 [WRN] Server connection lost. Attempting to reconnect...
+2026-01-29 15:06:21.053 +07:00 [INF] Connecting to server: http://127.0.0.1:5000
+2026-01-29 15:06:21.055 +07:00 [WRN] ✗ Login failed: "Unauthorized"
+2026-01-29 15:06:21.055 +07:00 [WRN] ✗ Could not connect to server. Running in OFFLINE mode.
+2026-01-29 15:06:21.055 +07:00 [WRN] USB blocking will still work using local whitelist.

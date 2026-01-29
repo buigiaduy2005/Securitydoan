@@ -1,0 +1,86 @@
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { ConfigProvider, theme } from 'antd';
+import viVN from 'antd/locale/vi_VN';
+import LoginPage from './pages/LoginPage';
+import DashboardPage from './pages/DashboardPage';
+import WhitelistPage from './pages/WhitelistPage';
+import AgentsPage from './pages/AgentsPage';
+import LogsPage from './pages/LogsPage';
+import GroupsPage from './pages/GroupsPage';
+import UsersPage from './pages/UsersPage';
+import ChatPage from './pages/ChatPage';
+import ChatLoginPage from './pages/ChatLoginPage';
+import MainLayout from './components/MainLayout';
+
+// Protected Route component
+const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
+  const token = localStorage.getItem('token');
+  if (!token) {
+    return <Navigate to="/login" replace />;
+  }
+  return <>{children}</>;
+};
+
+// Chat Protected Route component
+const ChatProtectedRoute = ({ children }: { children: React.ReactNode }) => {
+  const chatUser = localStorage.getItem('chatUser');
+  if (!chatUser) {
+    return <Navigate to="/chat/login" replace />;
+  }
+  return <>{children}</>;
+};
+
+function App() {
+  return (
+    <ConfigProvider
+      locale={viVN}
+      theme={{
+        algorithm: theme.darkAlgorithm,
+        token: {
+          colorPrimary: '#1890ff',
+          borderRadius: 8,
+        },
+      }}
+    >
+      <BrowserRouter>
+        <Routes>
+          {/* Default route - redirect to Chat Login */}
+          <Route path="/" element={<Navigate to="/chat/login" replace />} />
+
+          {/* Dashboard Login (separate from Chat) */}
+          <Route path="/login" element={<LoginPage />} />
+
+          {/* Protected Dashboard Routes with Layout */}
+          <Route
+            path="/dashboard"
+            element={
+              <ProtectedRoute>
+                <MainLayout />
+              </ProtectedRoute>
+            }
+          >
+            <Route index element={<DashboardPage />} />
+            <Route path="whitelist" element={<WhitelistPage />} />
+            <Route path="agents" element={<AgentsPage />} />
+            <Route path="logs" element={<LogsPage />} />
+            <Route path="groups" element={<GroupsPage />} />
+            <Route path="users" element={<UsersPage />} />
+          </Route>
+
+          {/* Chat System Routes (Separate Authentication) */}
+          <Route path="/chat/login" element={<ChatLoginPage />} />
+          <Route path="/chat" element={
+            <ChatProtectedRoute>
+              <ChatPage />
+            </ChatProtectedRoute>
+          } />
+
+          {/* Fallback - redirect to Chat Login */}
+          <Route path="*" element={<Navigate to="/chat/login" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </ConfigProvider>
+  );
+}
+
+export default App;

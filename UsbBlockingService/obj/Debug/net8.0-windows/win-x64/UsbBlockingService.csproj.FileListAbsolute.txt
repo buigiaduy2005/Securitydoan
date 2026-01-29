@@ -1,0 +1,5 @@
+C:\SECURITY\UsbBlockingService\obj\Debug\net8.0-windows\win-x64\UsbBlockingService.csproj.AssemblyReference.cache
+C:\SECURITY\UsbBlockingService\obj\Debug\net8.0-windows\win-x64\UsbBlockingService.GeneratedMSBuildEditorConfig.editorconfig
+C:\SECURITY\UsbBlockingService\obj\Debug\net8.0-windows\win-x64\UsbBlockingService.AssemblyInfoInputs.cache
+C:\SECURITY\UsbBlockingService\obj\Debug\net8.0-windows\win-x64\UsbBlockingService.AssemblyInfo.cs
+C:\SECURITY\UsbBlockingService\obj\Debug\net8.0-windows\win-x64\UsbBlockingService.csproj.CoreCompileInputs.cache

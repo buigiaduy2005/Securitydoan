@@ -1,0 +1,2 @@
+c:\SECURITY\Installer\TrayApp\UsbTrayApp.pdb
+c:\SECURITY\Installer\TrayApp\UsbTrayApp.exe

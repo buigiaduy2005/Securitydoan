@@ -1,0 +1,161 @@
+// ═══════════════════════════════════════════════════════════════════════════
+// AUTH CONTROLLER - Xác thực Login
+// Controllers/AuthController.cs
+// ═══════════════════════════════════════════════════════════════════════════
+
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+using System.Text;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.IdentityModel.Tokens;
+using UsbBlockingApi.Services;
+
+namespace UsbBlockingApi.Controllers;
+
+[ApiController]
+[Route("api/[controller]")]
+public class AuthController : ControllerBase
+{
+    private readonly IConfiguration _config;
+    private readonly MongoDbService _db;
+    private readonly ILogger<AuthController> _logger;
+
+    public AuthController(
+        IConfiguration config, 
+        MongoDbService db,
+        ILogger<AuthController> logger)
+    {
+        _config = config;
+        _db = db;
+        _logger = logger;
+    }
+
+    /// <summary>
+    /// Admin Login
+    /// </summary>
+    [HttpPost("login")]
+    public IActionResult Login([FromBody] LoginRequest request)
+    {
+        // Danh sách admin cứng (trong thực tế nên lưu trong DB)
+        var admins = new Dictionary<string, string>
+        {
+            { "admin", "Admin@123" },
+            { "admin1", "Admin@123" },
+            { "admin123", "admin123" }
+        };
+
+        if (!admins.TryGetValue(request.Username, out var password) || password != request.Password)
+        {
+            return Unauthorized(new { message = "Invalid credentials" });
+        }
+
+        var token = GenerateJwtToken(request.Username, "Admin");
+
+        _logger.LogInformation("Admin logged in: {Username}", request.Username);
+
+        return Ok(new LoginResponse
+        {
+            Token = token,
+            Username = request.Username,
+            Role = "Admin",
+            ExpiresIn = 86400 // 24 hours
+        });
+    }
+
+    /// <summary>
+    /// Agent Login
+    /// </summary>
+    [HttpPost("agent/login")]
+    public async Task<IActionResult> AgentLogin([FromBody] AgentLoginRequest request)
+    {
+        var agent = await _db.GetAgentAsync(request.AgentId);
+
+        if (agent == null)
+        {
+            // Tự động đăng ký agent mới
+            agent = new Models.Agent
+            {
+                AgentId = request.AgentId,
+                PasswordHash = BCrypt.Net.BCrypt.HashPassword(request.Password),
+                MachineName = request.MachineName,
+                IpAddress = request.IpAddress,
+                Status = "Online"
+            };
+            await _db.RegisterAgentAsync(agent);
+        }
+        else
+        {
+            // Verify password
+            if (!BCrypt.Net.BCrypt.Verify(request.Password, agent.PasswordHash))
+            {
+                return Unauthorized(new { message = "Invalid credentials" });
+            }
+
+            // Update status
+            await _db.UpdateAgentStatusAsync(request.AgentId, "Online");
+        }
+
+        var token = GenerateJwtToken(request.AgentId, "Agent");
+
+        _logger.LogInformation("Agent logged in: {AgentId} ({MachineName})", 
+            request.AgentId, request.MachineName);
+
+        return Ok(new LoginResponse
+        {
+            Token = token,
+            Username = request.AgentId,
+            Role = "Agent",
+            ExpiresIn = 604800 // 7 days
+        });
+    }
+
+    private string GenerateJwtToken(string username, string role)
+    {
+        var key = new SymmetricSecurityKey(
+            Encoding.UTF8.GetBytes(_config["Jwt:Key"] ?? "SuperSecretKey12345678901234567890"));
+        
+        var credentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
+
+        var claims = new[]
+        {
+            new Claim(ClaimTypes.Name, username),
+            new Claim(ClaimTypes.Role, role),
+            new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
+        };
+
+        var token = new JwtSecurityToken(
+            issuer: _config["Jwt:Issuer"] ?? "UsbBlockingApi",
+            audience: _config["Jwt:Audience"] ?? "UsbBlockingClients",
+            claims: claims,
+            expires: role == "Admin" ? DateTime.UtcNow.AddDays(1) : DateTime.UtcNow.AddDays(7),
+            signingCredentials: credentials);
+
+        return new JwtSecurityTokenHandler().WriteToken(token);
+    }
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// DTOs
+// ═══════════════════════════════════════════════════════════════════════════
+
+public class LoginRequest
+{
+    public string Username { get; set; } = string.Empty;
+    public string Password { get; set; } = string.Empty;
+}
+
+public class AgentLoginRequest
+{
+    public string AgentId { get; set; } = string.Empty;
+    public string Password { get; set; } = string.Empty;
+    public string MachineName { get; set; } = string.Empty;
+    public string? IpAddress { get; set; }
+}
+
+public class LoginResponse
+{
+    public string Token { get; set; } = string.Empty;
+    public string Username { get; set; } = string.Empty;
+    public string Role { get; set; } = string.Empty;
+    public int ExpiresIn { get; set; }
+}

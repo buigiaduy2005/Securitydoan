@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  # USB Blocking API
+  usb-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: usb-blocking-api
+    ports:
+      - "5000:5000"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - MongoDB__ConnectionString=mongodb://admin:123456@192.168.1.247:27017/?authSource=admin
+      - MongoDB__DatabaseName=UsbBlockingDb
+      - "Jwt__Key=YourSuperSecretKeyForUsbBlockingSystem2024!@#$$"
+      - Jwt__Issuer=UsbBlockingApi
+      - Jwt__Audience=UsbBlockingClients
+      - Jwt__ExpireMinutes=60
+    restart: unless-stopped
+    networks:
+      - usb-network
+
+  # Admin Dashboard (React)
+  usb-dashboard:
+    build:
+      context: ./usb-admin-dashboard
+      dockerfile: Dockerfile
+    container_name: usb-admin-dashboard
+    ports:
+      - "3000:80"
+    depends_on:
+      - usb-api
+    restart: unless-stopped
+    networks:
+      - usb-network
+
+networks:
+  usb-network:
+    driver: bridge

@@ -1,0 +1,6 @@
+@UsbBlockingApi_HostAddress = http://localhost:5161
+
+GET {{UsbBlockingApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,3 @@
+c:\SECURITY\Installer\Service\appsettings.json
+c:\SECURITY\Installer\Service\UsbBlockingService.pdb
+c:\SECURITY\Installer\Service\UsbBlockingService.exe

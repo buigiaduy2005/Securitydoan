@@ -1,0 +1,4 @@
+C:\SECURITY\Installer\Service\appsettings.json
+C:\SECURITY\Installer\Service\UsbBlockingService.pdb
+C:\SECURITY\Installer\Service\e_sqlite3.dll
+C:\SECURITY\Installer\Service\UsbBlockingService.exe

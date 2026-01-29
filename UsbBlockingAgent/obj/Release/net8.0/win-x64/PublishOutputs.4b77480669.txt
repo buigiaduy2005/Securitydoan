@@ -1,0 +1,2 @@
+c:\SECURITY\UsbBlockingAgent\publish\UsbBlockingAgent.pdb
+c:\SECURITY\UsbBlockingAgent\publish\UsbBlockingAgent.exe
