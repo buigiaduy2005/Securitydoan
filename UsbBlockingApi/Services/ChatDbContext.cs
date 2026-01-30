@@ -80,6 +80,7 @@ public class ChatDbContext
     public IMongoCollection<ChatUser> ChatUsers => _chatDb.GetCollection<ChatUser>("users");
     public IMongoCollection<ChatMessage> ChatMessages => _chatDb.GetCollection<ChatMessage>("messages");
     public IMongoCollection<Conversation> Conversations => _chatDb.GetCollection<Conversation>("conversations");
+    public IMongoCollection<FeedPost> FeedPosts => _chatDb.GetCollection<FeedPost>("posts");
     public IMongoCollection<ChatAuditLog> ChatAuditLogs => _chatDb.GetCollection<ChatAuditLog>("audit_logs");
 
     // ═══════════════════════════════════════════════════════════════════════

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Modal, Button, message } from 'antd';
-import { PhoneOutlined, AudioMutedOutlined, AudioOutlined, VideoCameraOutlined, VideoCameraAddOutlined } from '@ant-design/icons';
+import { PhoneOutlined, AudioMutedOutlined, AudioOutlined } from '@ant-design/icons';
 import signalRService from '../services/signalr';
 
 interface VideoCallModalProps {
@@ -84,7 +84,7 @@ const VideoCallModal: React.FC<VideoCallModalProps> = ({
             }
         });
 
-        signalRService.onCallRejected(({ rejectorId }) => {
+        signalRService.onCallRejected(() => {
             message.info('Call rejected/ended');
             onClose();
         });
@@ -102,12 +102,15 @@ const VideoCallModal: React.FC<VideoCallModalProps> = ({
 
     const startLocalStream = async () => {
         try {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                throw new Error("Browser does not support getUserMedia");
+            }
             const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
             setLocalStream(stream);
             return stream;
         } catch (error) {
             console.error('Error accessing media devices:', error);
-            message.error('Cannot access Camera/Microphone');
+            message.error('Cannot access Camera/Microphone. Check connection (HTTPS/Localhost).');
             return null;
         }
     };

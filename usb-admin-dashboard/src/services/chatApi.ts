@@ -6,8 +6,13 @@
 import axios from 'axios';
 
 // Create separate axios instance for Chat (no Dashboard auth interceptor)
+const getBaseUrl = () => {
+    const hostname = window.location.hostname;
+    return `http://${hostname}:5000/api`;
+};
+
 const chatApiClient = axios.create({
-    baseURL: 'http://localhost:5000/api',
+    baseURL: getBaseUrl(),
     headers: {
         'Content-Type': 'application/json',
     },
@@ -178,6 +183,17 @@ export const chatApi = {
         return response.data;
     },
 
+    // Video Room API
+    createRoom: async (hostUserId: string): Promise<{ code: string }> => {
+        const response = await chatApiClient.post('/video/create', { hostUserId });
+        return response.data;
+    },
+
+    joinRoom: async (roomCode: string, userId: string): Promise<any> => {
+        const response = await chatApiClient.post('/video/join', { roomCode, userId });
+        return response.data;
+    },
+
     // Audit Logs
     getAuditLogs: async (limit: number = 100): Promise<ChatAuditLog[]> => {
         const response = await chatApiClient.get('/chat/audit-logs', {
@@ -185,4 +201,27 @@ export const chatApi = {
         });
         return response.data;
     },
+
+    // Feed
+    createPost: async (content: string, imageUrl?: string) => {
+        const response = await chatApiClient.post('/chat/posts', { content, imageUrl });
+        return response.data;
+    },
+
+    getPosts: async (): Promise<FeedPost[]> => {
+        const response = await chatApiClient.get('/chat/posts');
+        return response.data;
+    }
 };
+
+export interface FeedPost {
+    id: string;
+    content: string;
+    imageUrl?: string;
+    authorId: string;
+    authorName: string;
+    authorAvatar?: string;
+    createdAt: string;
+    likes: number;
+    comments: number;
+}

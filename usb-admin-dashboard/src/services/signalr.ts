@@ -1,126 +1,212 @@
 import * as signalR from '@microsoft/signalr';
 import type { UsbRequest } from './api';
 
-const HUB_URL = 'http://localhost:5000/hubs/usb';
+const getBaseUrl = () => {
+    const hostname = window.location.hostname;
+    return `http://${hostname}:5000`;
+};
+
+const BASE_URL = getBaseUrl();
+const USB_HUB_URL = `${BASE_URL}/hubs/usb`;
+const CHAT_HUB_URL = `${BASE_URL}/hubs/chat`;
 
 class SignalRService {
-    private connection: signalR.HubConnection | null = null;
+    // Two separate connections
+    private usbConnection: signalR.HubConnection | null = null;
+    private chatConnection: signalR.HubConnection | null = null;
+
+    // Callbacks
     private onRequestReceivedCallbacks: ((request: UsbRequest) => void)[] = [];
     private onConnectedCallbacks: (() => void)[] = [];
     private onDisconnectedCallbacks: (() => void)[] = [];
 
+    // Promises to handle race conditions
+    private usbConnectionPromise: Promise<void> | null = null;
+    private chatConnectionPromise: Promise<void> | null = null;
+
+    // --------------------------------------------------------------------------------
+    // Connection Logic
+    // --------------------------------------------------------------------------------
+
     async connect(): Promise<void> {
-        const token = localStorage.getItem('token');
+        const promises = [];
+        promises.push(this.connectUsb().catch(err => console.error('USB Hub Connect Error:', err)));
+        promises.push(this.connectChat().catch(err => console.error('Chat Hub Connect Error:', err)));
 
-        this.connection = new signalR.HubConnectionBuilder()
-            .withUrl(HUB_URL, {
-                accessTokenFactory: () => token || '',
-            })
-            .withAutomaticReconnect([0, 2000, 10000, 30000])
-            .configureLogging(signalR.LogLevel.Information)
-            .build();
-
-        // Handle incoming USB requests (Event name: NewUsbRequest)
-        this.connection.on('NewUsbRequest', (request: UsbRequest) => {
-            console.log('USB Request received:', request);
-            this.onRequestReceivedCallbacks.forEach(callback => callback(request));
-        });
-
-        this.connection.onreconnecting(() => {
-            console.log('SignalR: Reconnecting...');
-        });
-
-        this.connection.onreconnected(() => {
-            console.log('SignalR: Reconnected');
-            this.onConnectedCallbacks.forEach(callback => callback());
-        });
-
-        this.connection.onclose(() => {
-            console.log('SignalR: Connection closed');
-            this.onDisconnectedCallbacks.forEach(callback => callback());
-        });
-
-        try {
-            await this.connection.start();
-            console.log('SignalR: Connected successfully');
-            this.onConnectedCallbacks.forEach(callback => callback());
-        } catch (error) {
-            console.error('SignalR: Connection failed', error);
-            throw error;
-        }
+        await Promise.all(promises);
     }
 
-    // Backend handles group joining automatically based on Role
-    private async joinAdminGroup(): Promise<void> {
-        // No-op
+    private async connectUsb(): Promise<void> {
+        if (this.usbConnection?.state === signalR.HubConnectionState.Connected) return;
+        if (this.usbConnectionPromise) return this.usbConnectionPromise;
+
+        this.usbConnectionPromise = (async () => {
+            try {
+                if (!this.usbConnection) {
+                    this.usbConnection = new signalR.HubConnectionBuilder()
+                        .withUrl(USB_HUB_URL, {
+                            accessTokenFactory: () => localStorage.getItem('token') || ''
+                        })
+                        .withAutomaticReconnect()
+                        .configureLogging(signalR.LogLevel.Warning)
+                        .build();
+                    this.setupUsbListeners();
+                }
+                if (this.usbConnection.state === signalR.HubConnectionState.Disconnected) {
+                    await this.usbConnection.start();
+                    console.log('SignalR [USB]: Connected');
+                    this.onConnectedCallbacks.forEach(cb => cb());
+                }
+            } catch (e) {
+                console.error('SignalR [USB] Failed', e);
+            } finally { this.usbConnectionPromise = null; }
+        })();
+        return this.usbConnectionPromise;
+    }
+
+    private async connectChat(): Promise<void> {
+        if (this.chatConnection?.state === signalR.HubConnectionState.Connected) return;
+        if (this.chatConnectionPromise) return this.chatConnectionPromise;
+
+        this.chatConnectionPromise = (async () => {
+            try {
+                if (!this.chatConnection) {
+                    this.chatConnection = new signalR.HubConnectionBuilder()
+                        .withUrl(CHAT_HUB_URL, {
+                            accessTokenFactory: () => {
+                                return localStorage.getItem('chatToken') || localStorage.getItem('token') || '';
+                            }
+                        })
+                        .withAutomaticReconnect()
+                        .configureLogging(signalR.LogLevel.Warning)
+                        .build();
+                    this.setupChatListeners();
+                }
+                if (this.chatConnection.state === signalR.HubConnectionState.Disconnected) {
+                    await this.chatConnection.start();
+                    console.log('SignalR [Chat]: Connected');
+                    this.onConnectedCallbacks.forEach(cb => cb());
+                }
+            } catch (e) {
+                console.error('SignalR [Chat] Failed', e);
+                // Do not throw, keep partial connection
+            } finally { this.chatConnectionPromise = null; }
+        })();
+        return this.chatConnectionPromise;
     }
 
     async disconnect(): Promise<void> {
-        if (this.connection) {
-            await this.connection.stop();
-            this.connection = null;
-        }
+        if (this.usbConnection) await this.usbConnection.stop();
+        if (this.chatConnection) await this.chatConnection.stop();
+        this.usbConnection = null;
+        this.chatConnection = null;
     }
 
-    onRequestReceived(callback: (request: UsbRequest) => void): void {
-        this.onRequestReceivedCallbacks.push(callback);
+    private setupUsbListeners() {
+        if (!this.usbConnection) return;
+        this.usbConnection.on('NewUsbRequest', (request: UsbRequest) => {
+            console.log('USB Request:', request);
+            this.onRequestReceivedCallbacks.forEach(cb => cb(request));
+        });
     }
 
-    offRequestReceived(callback: (request: UsbRequest) => void): void {
-        this.onRequestReceivedCallbacks = this.onRequestReceivedCallbacks.filter(cb => cb !== callback);
+    private setupChatListeners() {
+        if (!this.chatConnection) return;
+        // Listeners are mainly set by UI components via proxy methods below
     }
 
-    onConnected(callback: () => void): void {
-        this.onConnectedCallbacks.push(callback);
-    }
+    onRequestReceived(callback: (request: UsbRequest) => void) { this.onRequestReceivedCallbacks.push(callback); }
+    offRequestReceived(callback: (request: UsbRequest) => void) { this.onRequestReceivedCallbacks = this.onRequestReceivedCallbacks.filter(cb => cb !== callback); }
 
-    onDisconnected(callback: () => void): void {
-        this.onDisconnectedCallbacks.push(callback);
-    }
+    onConnected(callback: () => void) { this.onConnectedCallbacks.push(callback); }
+    onDisconnected(callback: () => void) { this.onDisconnectedCallbacks.push(callback); }
 
     isConnected(): boolean {
-        return this.connection?.state === signalR.HubConnectionState.Connected;
+        const usbConnected = this.usbConnection?.state === signalR.HubConnectionState.Connected;
+        const chatConnected = this.chatConnection?.state === signalR.HubConnectionState.Connected;
+        return usbConnected || chatConnected;
     }
-    // Signaling Methods
+
+    // --------------------------------------------------------------------------------
+    // CHAT / VIDEO Methods (Targeting ChatHub)
+    // --------------------------------------------------------------------------------
+
     async callUser(targetUserId: string, offer: any, callerName: string): Promise<void> {
-        if (!this.connection) return;
-        await this.connection.invoke('CallUser', targetUserId, offer, callerName);
+        if (!this.chatConnection) return;
+        await this.chatConnection.invoke('CallUser', targetUserId, offer, callerName);
     }
 
     async answerCall(targetUserId: string, answer: any): Promise<void> {
-        if (!this.connection) return;
-        await this.connection.invoke('AnswerCall', targetUserId, answer);
+        if (!this.chatConnection) return;
+        await this.chatConnection.invoke('AnswerCall', targetUserId, answer);
     }
 
     async sendIceCandidate(targetUserId: string, candidate: any): Promise<void> {
-        if (!this.connection) return;
-        await this.connection.invoke('SendIceCandidate', targetUserId, candidate);
+        if (!this.chatConnection) return;
+        await this.chatConnection.invoke('SendIceCandidate', targetUserId, candidate);
     }
 
     async rejectCall(targetUserId: string): Promise<void> {
-        if (!this.connection) return;
-        await this.connection.invoke('RejectCall', targetUserId);
+        if (!this.chatConnection) return;
+        await this.chatConnection.invoke('RejectCall', targetUserId);
     }
 
-    // Call Events
+    async joinVideoRoom(roomCode: string): Promise<void> {
+        if (!this.chatConnection) return;
+        await this.chatConnection.invoke('JoinVideoRoom', roomCode);
+    }
+
+    async leaveVideoRoom(roomCode: string): Promise<void> {
+        if (!this.chatConnection) return;
+        await this.chatConnection.invoke('LeaveVideoRoom', roomCode);
+    }
+
+    async signalWebRTC(targetUserId: string, signalData: any): Promise<void> {
+        if (!this.chatConnection) {
+            console.error('❌ SignalR: Cannot signal, no connection!');
+            return;
+        }
+        console.log(`📤 SignalR: Sending ${signalData.type || 'candidate'} to ${targetUserId}`);
+        try {
+            await this.chatConnection.invoke('SignalWebRTC', targetUserId, signalData);
+        } catch (err) {
+            console.error('❌ SignalR: Send Failed', err);
+        }
+    }
+
+    // --------------------------------------------------------------------------------
+    // CHAT Event Proxies (Must check instance existence!)
+    // --------------------------------------------------------------------------------
+    // Note: If connection is null, these throw. But connect() ensures connection.
+    // If connection re-connects, these handlers might be lost if not re-applied?
+    // SignalR client usually keeps handlers across reconnects (but not re-initializations).
+    // Since we re-create `new HubConnectionBuilder` ONLY if null, we are safe.
+
     onCallReceived(callback: (data: { callerId: string, callerName: string, offer: any }) => void): void {
-        this.connection?.on('OnCallReceived', callback);
+        this.chatConnection?.on('OnCallReceived', callback);
     }
-
     onCallAnswered(callback: (data: { responderId: string, answer: any }) => void): void {
-        this.connection?.on('OnCallAnswered', callback);
+        this.chatConnection?.on('OnCallAnswered', callback);
     }
-
     onIceCandidateReceived(callback: (data: { senderId: string, candidate: any }) => void): void {
-        this.connection?.on('OnIceCandidateReceived', callback);
+        this.chatConnection?.on('OnIceCandidateReceived', callback);
     }
-
     onCallRejected(callback: (data: { rejectorId: string }) => void): void {
-        this.connection?.on('OnCallRejected', callback);
+        this.chatConnection?.on('OnCallRejected', callback);
+    }
+    onUserOffline(callback: (targetUserId: string) => void): void {
+        this.chatConnection?.on('OnUserOffline', callback); // ChatHub sends this too
+        // AND UsbHub sends it? Only ChatHub sends 'UserOffline'.
     }
 
-    onUserOffline(callback: (targetUserId: string) => void): void {
-        this.connection?.on('OnUserOffline', callback);
+    onUserJoinedVideo(callback: (data: { username: string, userId: string }) => void): void {
+        this.chatConnection?.on('UserJoinedVideo', (username, userId) => callback({ username, userId }));
+    }
+    onUserLeftVideo(callback: (data: { username: string, userId: string }) => void): void {
+        this.chatConnection?.on('UserLeftVideo', (username, userId) => callback({ username, userId }));
+    }
+    onReceiveSignalWebRTC(callback: (data: { senderId: string, signalData: any }) => void): void {
+        this.chatConnection?.on('ReceiveSignalWebRTC', (senderId, signalData) => callback({ senderId, signalData }));
     }
 }
 

@@ -51,6 +51,7 @@ const ChatLoginPage: React.FC = () => {
             localStorage.setItem('chatUserRole', response.role);
             if (response.token) {
                 localStorage.setItem('token', response.token);
+                localStorage.setItem('chatToken', response.token);
             }
 
             message.success({

@@ -17,10 +17,15 @@ import {
     UserOutlined,
     DesktopOutlined,
     SafetyCertificateOutlined,
+    VideoCameraAddOutlined,
+    VideoCameraOutlined,
+    LogoutOutlined,
+    CloseOutlined,
 } from '@ant-design/icons';
 import { chatApi, type ChatUser, type ChatMessage } from '../services/chatApi';
 import VideoCallModal from '../components/VideoCallModal';
 import signalRService from '../services/signalr';
+import Feed from '../components/Feed';
 
 const { Header, Sider, Content } = Layout;
 const { Title, Text } = Typography;
@@ -158,132 +163,255 @@ const ChatPage: React.FC = () => {
                 <Space>
                     <SafetyCertificateOutlined style={{ fontSize: 28, color: '#1890ff' }} />
                     <Title level={4} style={{ margin: 0, color: '#fff' }}>
-                        InsiderChat - Secure Internal Messaging
+                        InsiderChat
                     </Title>
                 </Space>
 
-                {/* Admin Dashboard Access Button */}
-                {localStorage.getItem('chatUserRole') === 'Admin' && (
-                    <Button
-                        type="primary"
-                        icon={<DesktopOutlined />}
-                        onClick={() => window.location.href = '/login'}
-                        style={{ background: '#52c41a', borderColor: '#52c41a' }}
-                    >
-                        Admin Dashboard
-                    </Button>
-                )}
+                {/* Search Bar or Profile could go here if needed, keeping minimal for now */}
+                <Space>
+                    <Avatar icon={<UserOutlined />} style={{ backgroundColor: '#1890ff' }} />
+                </Space>
             </Header>
 
             <Layout>
-                {/* Users Sidebar */}
-                <Sider width={300} style={{ background: '#1a1a2e', borderRight: '1px solid rgba(255,255,255,0.1)' }}>
+                {/* LEFT SIDER: Navigation & Functions */}
+                <Sider width={280} style={{ background: '#161623', borderRight: '1px solid #2a2a2a', height: 'calc(100vh - 64px)', overflowY: 'auto' }}>
                     <div style={{ padding: 16 }}>
-                        <Title level={5} style={{ color: '#fff', marginBottom: 16 }}>Online Users</Title>
-                        <List
-                            dataSource={users}
-                            renderItem={(user) => (
-                                <Card
-                                    hoverable
-                                    style={{
-                                        marginBottom: 8,
-                                        background: selectedUser?.id === user.id ? '#1890ff' : '#1f1f1f',
-                                        borderColor: '#303030'
-                                    }}
-                                    onClick={() => handleUserSelect(user)}
-                                >
-                                    <Space direction="vertical" size={4} style={{ width: '100%' }}>
-                                        <Space>
-                                            <Badge status={user.isOnline ? 'success' : 'default'} />
-                                            <Avatar icon={<UserOutlined />} />
-                                            <div>
-                                                <Text strong style={{ color: '#fff' }}>{user.fullName}</Text>
-                                                <br />
-                                                <Text type="secondary" style={{ fontSize: 12 }}>@{user.username}</Text>
-                                            </div>
-                                        </Space>
+                        <Button
+                            type="text"
+                            block
+                            style={{ color: !selectedUser ? '#1890ff' : '#fff', textAlign: 'left', marginBottom: 4, height: 48, fontSize: 16, background: !selectedUser ? 'rgba(24, 144, 255, 0.1)' : 'transparent' }}
+                            icon={<DesktopOutlined />}
+                            onClick={() => setSelectedUser(null)}
+                        >
+                            News Feed
+                        </Button>
+                        <Button
+                            type="text"
+                            block
+                            style={{ color: '#fff', textAlign: 'left', marginBottom: 4, height: 48, fontSize: 16 }}
+                            icon={<VideoCameraAddOutlined />}
+                            onClick={async () => {
+                                try {
+                                    const userId = localStorage.getItem('chatUserId');
+                                    if (!userId) return message.error('Not logged in');
+                                    const room = await chatApi.createRoom(userId);
+                                    message.success(`Created Room: ${room.code}`);
+                                    window.location.href = `/chat/meeting/${room.code}`;
+                                } catch (error) {
+                                    message.error('Failed to create room');
+                                }
+                            }}
+                        >
+                            Create Meeting
+                        </Button>
+                        <Button
+                            type="text"
+                            block
+                            style={{ color: '#fff', textAlign: 'left', marginBottom: 4, height: 48, fontSize: 16 }}
+                            icon={<VideoCameraOutlined />}
+                            onClick={() => {
+                                const code = prompt('Enter Room Code:');
+                                if (code) window.location.href = `/chat/meeting/${code}`;
+                            }}
+                        >
+                            Join Meeting
+                        </Button>
 
-                                        {/* Insider Threat Indicator */}
-                                        {user.linkedAgentId && (
-                                            <Tag color="blue" icon={<DesktopOutlined />} style={{ fontSize: 11 }}>
-                                                Agent: {user.linkedAgentId}
-                                            </Tag>
-                                        )}
-                                    </Space>
-                                </Card>
-                            )}
-                        />
+                        <div style={{ height: 1, background: '#2a2a2a', margin: '16px 0' }} />
+
+                        {localStorage.getItem('chatUserRole') === 'Admin' && (
+                            <Button
+                                type="text"
+                                block
+                                style={{ color: '#52c41a', textAlign: 'left', marginBottom: 4, height: 48, fontSize: 16 }}
+                                icon={<SafetyCertificateOutlined />}
+                                onClick={() => window.location.href = '/login'}
+                            >
+                                Admin Dashboard
+                            </Button>
+                        )}
+
+                        <Button
+                            type="text"
+                            block
+                            danger
+                            style={{ textAlign: 'left', marginBottom: 4, height: 48, fontSize: 16 }}
+                            icon={<LogoutOutlined />}
+                            onClick={() => {
+                                localStorage.clear();
+                                window.location.href = '/chat/login';
+                            }}
+                        >
+                            Logout
+                        </Button>
                     </div>
                 </Sider>
 
-                {/* Chat Area */}
-                <Content style={{ padding: 24 }}>
-                    {selectedUser ? (
-                        <Card
-                            title={
+                {/* CENTER CONTENT: Always Feed */}
+                <Content style={{ background: '#0f0f15', padding: 0, position: 'relative' }}>
+                    <Feed />
+
+                    {/* FLOATING CHAT WINDOW (Facebook Messenger Style) */}
+                    {selectedUser && (
+                        <div style={{
+                            position: 'fixed',
+                            bottom: 0,
+                            right: 320, // Next to Right Sider (300px) + 20px padding
+                            width: 340,
+                            height: 480,
+                            background: '#242526',
+                            borderRadius: '12px 12px 0 0',
+                            boxShadow: '0 -2px 10px rgba(0,0,0,0.3)',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            zIndex: 1000,
+                            border: '1px solid #333'
+                        }}>
+                            {/* Chat Header */}
+                            <div style={{
+                                padding: '8px 12px',
+                                borderBottom: '1px solid #333',
+                                display: 'flex',
+                                justifyContent: 'space-between',
+                                alignItems: 'center',
+                                background: '#242526',
+                                borderRadius: '12px 12px 0 0',
+                                cursor: 'pointer'
+                            }}
+                                onClick={() => {/* Maybe minimize feature later */ }}
+                            >
                                 <Space>
-                                    <Avatar icon={<UserOutlined />} />
+                                    <Badge dot status={selectedUser.isOnline ? 'success' : 'default'}>
+                                        <Avatar icon={<UserOutlined />} size="small" />
+                                    </Badge>
                                     <div>
-                                        <Text strong style={{ fontSize: 16 }}>{selectedUser.fullName}</Text>
-                                        {selectedUser.linkedAgentId && (
-                                            <div>
-                                                <Tag color="green" icon={<DesktopOutlined />}>
-                                                    Workstation Active
-                                                </Tag>
-                                            </div>
-                                        )}
+                                        <Text strong style={{ color: '#fff', fontSize: 14 }}>{selectedUser.fullName}</Text>
+                                        {selectedUser.linkedAgentId && <Tag color="blue" style={{ fontSize: 9, marginLeft: 4, lineHeight: '12px' }}>Agent</Tag>}
                                     </div>
                                 </Space>
-                            }
-                            style={{ height: 'calc(100vh - 120px)', display: 'flex', flexDirection: 'column' }}
-                            bodyStyle={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}
-                        >
-                            {/* Messages */}
-                            <div style={{ flex: 1, overflowY: 'auto', marginBottom: 16 }}>
+                                <Space>
+                                    <Button
+                                        type="text"
+                                        icon={<VideoCameraOutlined />}
+                                        size="small"
+                                        style={{ color: '#1890ff' }}
+                                        onClick={async (e) => {
+                                            e.stopPropagation();
+                                            // Quick Video Call Logic
+                                            try {
+                                                const userId = localStorage.getItem('chatUserId');
+                                                if (!userId) return;
+                                                const room = await chatApi.createRoom(userId);
+                                                // Send link to user (TODO: Automated invite)
+                                                // For now just redirect
+                                                window.location.href = `/chat/meeting/${room.code}`;
+                                            } catch (err) { }
+                                        }}
+                                    />
+                                    <Button
+                                        type="text"
+                                        icon={<CloseOutlined />}
+                                        size="small"
+                                        style={{ color: '#aaa' }}
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                            setSelectedUser(null);
+                                        }}
+                                    />
+                                </Space>
+                            </div>
+
+                            {/* Chat Body */}
+                            <div style={{ flex: 1, overflowY: 'auto', padding: 12, display: 'flex', flexDirection: 'column' }}>
                                 {messages.map((msg) => (
-                                    <div key={msg.id} style={{ marginBottom: 12 }}>
-                                        <Card size="small" style={{
-                                            maxWidth: '70%',
-                                            marginLeft: msg.senderId === currentUserId ? 'auto' : 0,
-                                            background: msg.senderId === currentUserId ? '#1890ff' : '#16213e',
+                                    <div key={msg.id} style={{ marginBottom: 8, alignSelf: msg.senderId === currentUserId ? 'flex-end' : 'flex-start', maxWidth: '85%' }}>
+                                        <div style={{
+                                            padding: '8px 12px',
+                                            borderRadius: 18,
+                                            background: msg.senderId === currentUserId ? '#0084ff' : '#3e4042',
+                                            color: '#fff',
+                                            fontSize: 13
                                         }}>
-                                            <Text style={{ color: '#fff' }}>{msg.content}</Text>
-                                            <div>
-                                                <Text type="secondary" style={{ fontSize: 11 }}>
-                                                    {new Date(msg.timestamp).toLocaleTimeString()}
-                                                </Text>
-                                            </div>
-                                        </Card>
+                                            {msg.content}
+                                        </div>
+                                        <div style={{ fontSize: 10, color: '#aaa', marginTop: 2, textAlign: msg.senderId === currentUserId ? 'right' : 'left', paddingLeft: 4, paddingRight: 4 }}>
+                                            {new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                                        </div>
                                     </div>
                                 ))}
                                 <div ref={messagesEndRef} />
                             </div>
 
-                            {/* Input */}
-                            <Space.Compact style={{ width: '100%' }}>
-                                <TextArea
-                                    value={inputMessage}
-                                    onChange={(e) => setInputMessage(e.target.value)}
-                                    placeholder="Type a message..."
-                                    autoSize={{ minRows: 1, maxRows: 4 }}
-                                    onPressEnter={(e) => {
-                                        if (!e.shiftKey) {
-                                            e.preventDefault();
-                                            handleSendMessage();
-                                        }
-                                    }}
-                                />
-                                <Button type="primary" icon={<SendOutlined />} onClick={handleSendMessage} loading={loading}>
-                                    Send
-                                </Button>
-                            </Space.Compact>
-                        </Card>
-                    ) : (
-                        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100%' }}>
-                            <Text type="secondary" style={{ fontSize: 18 }}>Select a user to start chatting</Text>
+                            {/* Chat Footer */}
+                            <div style={{ padding: 12, borderTop: '1px solid #333' }}>
+                                <Space.Compact style={{ width: '100%' }}>
+                                    <TextArea
+                                        value={inputMessage}
+                                        onChange={(e) => setInputMessage(e.target.value)}
+                                        placeholder="Aa"
+                                        autoSize={{ minRows: 1, maxRows: 4 }}
+                                        style={{
+                                            background: '#3a3b3c',
+                                            color: '#fff',
+                                            border: 'none',
+                                            borderRadius: 20,
+                                            resize: 'none',
+                                            padding: '8px 12px'
+                                        }}
+                                        onPressEnter={(e) => {
+                                            if (!e.shiftKey) {
+                                                e.preventDefault();
+                                                handleSendMessage();
+                                            }
+                                        }}
+                                    />
+                                    <Button type="text" icon={<SendOutlined />} onClick={handleSendMessage} disabled={loading} style={{ color: '#0084ff', marginLeft: 4 }} />
+                                </Space.Compact>
+                            </div>
                         </div>
                     )}
                 </Content>
+
+                {/* RIGHT SIDER: Online Users */}
+                <Sider width={300} style={{ background: '#161623', borderLeft: '1px solid #2a2a2a', height: 'calc(100vh - 64px)' }}>
+                    <div style={{ padding: 16, height: '100%', display: 'flex', flexDirection: 'column' }}>
+                        <Title level={5} style={{ color: '#aaa', marginBottom: 16 }}>Online Contacts</Title>
+                        <div style={{ flex: 1, overflowY: 'auto' }}>
+                            <List
+                                dataSource={users}
+                                renderItem={(user) => (
+                                    <div
+                                        className="user-item"
+                                        style={{
+                                            padding: '8px 12px',
+                                            marginBottom: 4,
+                                            borderRadius: 8,
+                                            cursor: 'pointer',
+                                            background: selectedUser?.id === user.id ? 'rgba(24, 144, 255, 0.2)' : 'transparent',
+                                            transition: 'all 0.2s',
+                                            display: 'flex',
+                                            alignItems: 'center'
+                                        }}
+                                        onClick={() => handleUserSelect(user)}
+                                        onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(255,255,255,0.05)'}
+                                        onMouseLeave={(e) => e.currentTarget.style.background = selectedUser?.id === user.id ? 'rgba(24, 144, 255, 0.2)' : 'transparent'}
+                                    >
+                                        <Badge dot status={user.isOnline ? 'success' : 'default'} offset={[-4, 24]}>
+                                            <Avatar icon={<UserOutlined />} style={{ backgroundColor: user.isOnline ? '#52c41a' : '#555' }} />
+                                        </Badge>
+                                        <div style={{ marginLeft: 12, flex: 1 }}>
+                                            <Text style={{ color: '#fff', display: 'block', fontWeight: 500 }}>{user.fullName}</Text>
+                                            {user.linkedAgentId && (
+                                                <Tag color="blue" style={{ fontSize: 10, marginTop: 2, border: 'none' }}>Agent</Tag>
+                                            )}
+                                        </div>
+                                    </div>
+                                )}
+                            />
+                        </div>
+                    </div>
+                </Sider>
             </Layout>
 
             <VideoCallModal

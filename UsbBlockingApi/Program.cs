@@ -31,6 +31,7 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddSingleton<MongoDbService>();
 builder.Services.AddSingleton<ChatDbContext>();
 builder.Services.AddScoped<ChatService>();
+builder.Services.AddSingleton<VideoRoomService>(); // Singleton to keep state in memory
 
 // SignalR
 builder.Services.AddSignalR();

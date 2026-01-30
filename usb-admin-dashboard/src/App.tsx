@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { ConfigProvider, theme } from 'antd';
+import { ConfigProvider, theme, App as AntDesignApp } from 'antd';
 import viVN from 'antd/locale/vi_VN';
 import LoginPage from './pages/LoginPage';
 import DashboardPage from './pages/DashboardPage';
@@ -10,6 +10,7 @@ import GroupsPage from './pages/GroupsPage';
 import UsersPage from './pages/UsersPage';
 import ChatPage from './pages/ChatPage';
 import ChatLoginPage from './pages/ChatLoginPage';
+import VideoConferencePage from './pages/VideoConferencePage';
 import MainLayout from './components/MainLayout';
 
 // Protected Route component
@@ -42,43 +43,50 @@ function App() {
         },
       }}
     >
-      <BrowserRouter>
-        <Routes>
-          {/* Default route - redirect to Chat Login */}
-          <Route path="/" element={<Navigate to="/chat/login" replace />} />
+      <AntDesignApp>
+        <BrowserRouter>
+          <Routes>
+            {/* Default route - redirect to Chat Login */}
+            <Route path="/" element={<Navigate to="/chat/login" replace />} />
 
-          {/* Dashboard Login (separate from Chat) */}
-          <Route path="/login" element={<LoginPage />} />
+            {/* Dashboard Login (separate from Chat) */}
+            <Route path="/login" element={<LoginPage />} />
 
-          {/* Protected Dashboard Routes with Layout */}
-          <Route
-            path="/dashboard"
-            element={
-              <ProtectedRoute>
-                <MainLayout />
-              </ProtectedRoute>
-            }
-          >
-            <Route index element={<DashboardPage />} />
-            <Route path="whitelist" element={<WhitelistPage />} />
-            <Route path="agents" element={<AgentsPage />} />
-            <Route path="logs" element={<LogsPage />} />
-            <Route path="groups" element={<GroupsPage />} />
-            <Route path="users" element={<UsersPage />} />
-          </Route>
+            {/* Protected Dashboard Routes with Layout */}
+            <Route
+              path="/dashboard"
+              element={
+                <ProtectedRoute>
+                  <MainLayout />
+                </ProtectedRoute>
+              }
+            >
+              <Route index element={<DashboardPage />} />
+              <Route path="whitelist" element={<WhitelistPage />} />
+              <Route path="agents" element={<AgentsPage />} />
+              <Route path="logs" element={<LogsPage />} />
+              <Route path="groups" element={<GroupsPage />} />
+              <Route path="users" element={<UsersPage />} />
+            </Route>
 
-          {/* Chat System Routes (Separate Authentication) */}
-          <Route path="/chat/login" element={<ChatLoginPage />} />
-          <Route path="/chat" element={
-            <ChatProtectedRoute>
-              <ChatPage />
-            </ChatProtectedRoute>
-          } />
+            {/* Chat System Routes (Separate Authentication) */}
+            <Route path="/chat/login" element={<ChatLoginPage />} />
+            <Route path="/chat" element={
+              <ChatProtectedRoute>
+                <ChatPage />
+              </ChatProtectedRoute>
+            } />
+            <Route path="/chat/meeting/:roomId" element={
+              <ChatProtectedRoute>
+                <VideoConferencePage />
+              </ChatProtectedRoute>
+            } />
 
-          {/* Fallback - redirect to Chat Login */}
-          <Route path="*" element={<Navigate to="/chat/login" replace />} />
-        </Routes>
-      </BrowserRouter>
+            {/* Fallback - redirect to Chat Login */}
+            <Route path="*" element={<Navigate to="/chat/login" replace />} />
+          </Routes>
+        </BrowserRouter>
+      </AntDesignApp>
     </ConfigProvider>
   );
 }

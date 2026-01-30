@@ -36,27 +36,24 @@ public class AuthController : ControllerBase
     [HttpPost("login")]
     public IActionResult Login([FromBody] LoginRequest request)
     {
-        // Danh sách admin cứng (trong thực tế nên lưu trong DB)
-        var admins = new Dictionary<string, string>
-        {
-            { "admin", "Admin@123" },
-            { "admin1", "Admin@123" },
-            { "admin123", "admin123" }
-        };
+        // Get admin password from config, default to "Admin@123" if not set
+        var adminPassword = _config["AdminPassword"] ?? "Admin@123";
 
-        if (!admins.TryGetValue(request.Username, out var password) || password != request.Password)
+        // Check if password matches
+        if (request.Password != adminPassword)
         {
-            return Unauthorized(new { message = "Invalid credentials" });
+            return Unauthorized(new { message = "Mật khẩu không đúng" });
         }
 
-        var token = GenerateJwtToken(request.Username, "Admin");
+        // Generate token for admin user
+        var token = GenerateJwtToken(request.Username ?? "admin", "Admin");
 
-        _logger.LogInformation("Admin logged in: {Username}", request.Username);
+        _logger.LogInformation("Admin logged in: {Username}", request.Username ?? "admin");
 
         return Ok(new LoginResponse
         {
             Token = token,
-            Username = request.Username,
+            Username = request.Username ?? "admin",
             Role = "Admin",
             ExpiresIn = 86400 // 24 hours
         });
@@ -118,6 +115,7 @@ public class AuthController : ControllerBase
 
         var claims = new[]
         {
+            new Claim(ClaimTypes.NameIdentifier, username), // REQUIRED for SignalR Context.UserIdentifier
             new Claim(ClaimTypes.Name, username),
             new Claim(ClaimTypes.Role, role),
             new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())

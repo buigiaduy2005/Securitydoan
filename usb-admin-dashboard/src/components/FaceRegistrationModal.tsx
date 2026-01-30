@@ -2,7 +2,7 @@ import React, { useRef, useState, useEffect } from 'react';
 import { Modal, Button, message, Spin, Space } from 'antd';
 import { CameraOutlined, SaveOutlined, ReloadOutlined } from '@ant-design/icons';
 // import * as faceapi from 'face-api.js';
-import { loadFaceApiModels, detectFace, descriptorToString, isBlinking, getHeadPose, isSmiling, getHeadPitch } from '../utils/faceApiUtils';
+import { loadFaceApiModels, detectFace, descriptorToString, isSmiling, getHeadPitch } from '../utils/faceApiUtils';
 import { chatApi } from '../services/chatApi';
 
 // Text translation map
@@ -39,7 +39,7 @@ const FaceRegistrationModal: React.FC<FaceRegistrationModalProps> = ({ visible, 
 
     // Refs for holding duration state (avoids stale closures in interval)
     const holdStartTimeRef = useRef<number | null>(null);
-    const lastChallengeRef = useRef<ChallengeType | null>(null);
+
 
     useEffect(() => {
         if (visible) {
@@ -83,12 +83,15 @@ const FaceRegistrationModal: React.FC<FaceRegistrationModalProps> = ({ visible, 
         setLoadingModels(false);
 
         try {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                throw new Error("Browser does not support getUserMedia or context is insecure");
+            }
             const mediaStream = await navigator.mediaDevices.getUserMedia({ video: true });
             setStream(mediaStream);
             // srcObject assignment moved to useEffect
         } catch (error) {
             console.error('Camera error:', error);
-            message.error('Không thể truy cập Camera');
+            message.error('Không thể truy cập Camera. Hãy đảm bảo bạn dùng Chrome và truy cập qua HTTPS hoặc Localhost.');
         }
     };
 
@@ -123,12 +126,10 @@ const FaceRegistrationModal: React.FC<FaceRegistrationModalProps> = ({ visible, 
             let challengePassed = false;
 
             // Check conditions
-            if (currentChallenge === 'Turn Left') {
-                if (getHeadPose(landmarks) === 'Turn Left') challengePassed = true;
-            } else if (currentChallenge === 'Hold Still') {
-                if (getHeadPose(landmarks) === 'Center') challengePassed = true;
-            } else if (currentChallenge === 'Smile') {
+            if (currentChallenge === 'Smile') {
                 if (isSmiling(landmarks)) challengePassed = true;
+            } else if (currentChallenge === 'Nod') {
+                if (getHeadPitch(landmarks) === 'Down') challengePassed = true;
             }
 
             if (challengePassed) {
@@ -221,11 +222,13 @@ const FaceRegistrationModal: React.FC<FaceRegistrationModalProps> = ({ visible, 
                 <Button key="close" onClick={onClose}>Đóng</Button>
             ]}
             width={600}
-            destroyOnClose
+            destroyOnHidden
         >
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 }}>
                 {loadingModels ? (
-                    <Spin tip="Loading AI Models..." size="large" />
+                    <div style={{ height: 360, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+                        <Spin tip="Loading AI Models..." size="large"><div style={{ width: 100 }} /></Spin>
+                    </div>
                 ) : (
                     <div style={{
                         position: 'relative',
@@ -253,14 +256,14 @@ const FaceRegistrationModal: React.FC<FaceRegistrationModalProps> = ({ visible, 
                         ) : (
                             <div style={{ textAlign: 'center', color: '#fff', padding: 20 }}>
                                 <p style={{ color: '#ff4d4f', fontSize: 24 }}><CameraOutlined /></p>
-                                <p>Camera not accessible</p>
+                                <p>Không thể truy cập Camera. Kiểm tra kết nối (HTTPS/Localhost) hoặc quyền truy cập.</p>
                                 <Button
                                     size="small"
                                     onClick={startCamera}
                                     icon={<ReloadOutlined />}
                                     danger
                                 >
-                                    Retry Camera
+                                    Thử lại
                                 </Button>
                             </div>
                         )}

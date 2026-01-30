@@ -311,4 +311,38 @@ public class ChatService
             .Limit(limit)
             .ToListAsync();
     }
+
+    // ═══════════════════════════════════════════════════════════════════════
+    // FEED MANAGEMENT
+    // ═══════════════════════════════════════════════════════════════════════
+
+    public async Task<FeedPost> CreatePostAsync(string authorId, string content, string? imageUrl = null)
+    {
+        var author = await GetUserByIdAsync(authorId);
+        if (author == null) throw new Exception("Author not found");
+
+        // Only Admin/Manager can post? (Let's assume caller checks role, or we check here)
+        // For now, simple implementation
+        
+        var post = new FeedPost
+        {
+            AuthorId = authorId,
+            AuthorName = author.Role == "Admin" ? "Admin System" : author.FullName, // Customize logic as needed
+            Content = content,
+            ImageUrl = imageUrl,
+            CreatedAt = DateTime.UtcNow
+        };
+
+        await _chatDb.FeedPosts.InsertOneAsync(post);
+        return post;
+    }
+
+    public async Task<List<FeedPost>> GetPostsAsync(int limit = 50)
+    {
+        return await _chatDb.FeedPosts
+            .Find(_ => true)
+            .SortByDescending(p => p.CreatedAt)
+            .Limit(limit)
+            .ToListAsync();
+    }
 }

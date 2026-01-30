@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Form, Input, Button, Card, Typography, message, Space } from 'antd';
-import { UserOutlined, LockOutlined, UsbOutlined } from '@ant-design/icons';
+import { LockOutlined, UsbOutlined } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
 import { authApi } from '../services/api';
 
@@ -10,10 +10,11 @@ const LoginPage: React.FC = () => {
     const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
 
-    const onFinish = async (values: { username: string; password: string }) => {
+    const onFinish = async (values: { password: string }) => {
         setLoading(true);
         try {
-            const response = await authApi.login(values.username, values.password);
+            // Default username to 'admin' since we are only asking for password
+            const response = await authApi.login('admin', values.password);
             localStorage.setItem('token', response.token);
             message.success('Đăng nhập thành công!');
             navigate('/dashboard');
@@ -60,29 +61,12 @@ const LoginPage: React.FC = () => {
                         layout="vertical"
                     >
                         <Form.Item
-                            name="username"
-                            rules={[{ required: true, message: 'Vui lòng nhập username!' }]}
-                        >
-                            <Input
-                                prefix={<UserOutlined style={{ color: 'rgba(255,255,255,0.5)' }} />}
-                                placeholder="Username"
-                                size="large"
-                                style={{
-                                    background: 'rgba(255,255,255,0.1)',
-                                    border: '1px solid rgba(255,255,255,0.2)',
-                                    borderRadius: 8,
-                                    color: '#fff',
-                                }}
-                            />
-                        </Form.Item>
-
-                        <Form.Item
                             name="password"
                             rules={[{ required: true, message: 'Vui lòng nhập password!' }]}
                         >
                             <Input.Password
                                 prefix={<LockOutlined style={{ color: 'rgba(255,255,255,0.5)' }} />}
-                                placeholder="Password"
+                                placeholder="Admin Password"
                                 size="large"
                                 style={{
                                     background: 'rgba(255,255,255,0.1)',
@@ -113,7 +97,7 @@ const LoginPage: React.FC = () => {
                     </Form>
 
                     <Text style={{ color: 'rgba(255,255,255,0.4)', fontSize: 12 }}>
-                        Default: admin / Admin@123
+                        Default Password: Admin@123
                     </Text>
                 </Space>
             </Card>

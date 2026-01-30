@@ -291,7 +291,50 @@ public class ChatController : ControllerBase
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Error getting messages");
+            return BadRequest(new { error = ex.Message });
+        }
+    }
+
+    // ═══════════════════════════════════════════════════════════════════════
+    // FEED ENDPOINTS
+    // ═══════════════════════════════════════════════════════════════════════
+
+    [HttpPost("posts")]
+    public async Task<IActionResult> CreatePost([FromBody] CreatePostRequest request)
+    {
+        try
+        {
+            // Verify user is Admin (or just authenticated for now, logic in service handles role checks if needed)
+            // Ideally we check User.FindFirst(ClaimTypes.Role)?.Value == "Admin"
+            
+            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (userId == null) return Unauthorized();
+
+            var user = await _chatService.GetUserByIdAsync(userId);
+            if (user == null || user.Role != "Admin") 
+            {
+                return Forbid("Only Admins can create posts.");
+            }
+
+            var post = await _chatService.CreatePostAsync(userId, request.Content, request.ImageUrl);
+            return Ok(post);
+        }
+        catch (Exception ex)
+        {
+            return BadRequest(new { error = ex.Message });
+        }
+    }
+
+    [HttpGet("posts")]
+    public async Task<IActionResult> GetPosts([FromQuery] int limit = 50)
+    {
+        try
+        {
+            var posts = await _chatService.GetPostsAsync(limit);
+            return Ok(posts);
+        }
+        catch (Exception ex)
+        {
             return BadRequest(new { error = ex.Message });
         }
     }
@@ -416,4 +459,10 @@ public class FaceRegisterDto
 public class FaceLoginDto
 {
     public string FaceDescriptor { get; set; } = string.Empty;
+}
+
+public class CreatePostRequest
+{
+    public string Content { get; set; } = string.Empty;
+    public string? ImageUrl { get; set; }
 }

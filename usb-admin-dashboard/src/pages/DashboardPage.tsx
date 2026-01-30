@@ -296,7 +296,7 @@ const DashboardPage: React.FC = () => {
                                 title={<Text style={{ color: 'rgba(255,255,255,0.8)' }}>Tổng Requests</Text>}
                                 value={requests.length}
                                 prefix={<UsbOutlined />}
-                                valueStyle={{ color: '#fff' }}
+                                styles={{ content: { color: '#fff' } }}
                             />
                         </Card>
                     </Col>
@@ -306,7 +306,7 @@ const DashboardPage: React.FC = () => {
                                 title={<Text style={{ color: 'rgba(255,255,255,0.8)' }}>Đang chờ duyệt</Text>}
                                 value={pendingCount}
                                 prefix={<WarningOutlined />}
-                                valueStyle={{ color: '#fff' }}
+                                styles={{ content: { color: '#fff' } }}
                             />
                         </Card>
                     </Col>
@@ -316,7 +316,7 @@ const DashboardPage: React.FC = () => {
                                 title={<Text style={{ color: 'rgba(255,255,255,0.8)' }}>Đã phê duyệt</Text>}
                                 value={approvedCount}
                                 prefix={<SafetyCertificateOutlined />}
-                                valueStyle={{ color: '#fff' }}
+                                styles={{ content: { color: '#fff' } }}
                             />
                         </Card>
                     </Col>
@@ -326,7 +326,7 @@ const DashboardPage: React.FC = () => {
                                 title={<Text style={{ color: 'rgba(255,255,255,0.8)' }}>Đã từ chối</Text>}
                                 value={rejectedCount}
                                 prefix={<CloseCircleOutlined />}
-                                valueStyle={{ color: '#fff' }}
+                                styles={{ content: { color: '#fff' } }}
                             />
                         </Card>
                     </Col>
@@ -343,8 +343,10 @@ const DashboardPage: React.FC = () => {
                         </Space>
                     }
                     style={{ background: '#1a1a2e', border: '1px solid rgba(255,255,255,0.1)' }}
-                    headStyle={{ background: 'rgba(255,255,255,0.05)', border: 'none', color: '#fff' }}
-                    bodyStyle={{ padding: 0 }}
+                    styles={{
+                        header: { background: 'rgba(255,255,255,0.05)', border: 'none', color: '#fff' },
+                        body: { padding: 0 }
+                    }}
                 >
                     <Table
                         columns={columns}

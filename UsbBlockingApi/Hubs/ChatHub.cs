@@ -30,6 +30,12 @@ public class ChatHub : Hub
 
         // Join personal room (for direct messages)
         await Groups.AddToGroupAsync(Context.ConnectionId, username);
+        
+        // Also join group by UserIdentifier (if different or if username is display name)
+        if (!string.IsNullOrEmpty(Context.UserIdentifier) && Context.UserIdentifier != username)
+        {
+            await Groups.AddToGroupAsync(Context.ConnectionId, Context.UserIdentifier);
+        }
 
         // Notify others that user is online
         await Clients.Others.SendAsync("UserOnline", username);
@@ -114,7 +120,64 @@ public class ChatHub : Hub
     }
 
     /// <summary>
-    /// Typing indicator
+    /// Join a video conferencing room
+    /// </summary>
+    public async Task JoinVideoRoom(string roomCode)
+    {
+        await Groups.AddToGroupAsync(Context.ConnectionId, $"video_{roomCode}");
+        // Notify others
+        var username = Context.User?.Identity?.Name ?? "Unknown";
+        await Clients.OthersInGroup($"video_{roomCode}").SendAsync("UserJoinedVideo", username, Context.UserIdentifier);
+        _logger.LogInformation("User {User} joined video room {Code}", username, roomCode);
+    }
+
+    public async Task LeaveVideoRoom(string roomCode)
+    {
+        await Groups.RemoveFromGroupAsync(Context.ConnectionId, $"video_{roomCode}");
+        var username = Context.User?.Identity?.Name ?? "Unknown";
+        await Clients.OthersInGroup($"video_{roomCode}").SendAsync("UserLeftVideo", username, Context.UserIdentifier);
+    }
+
+    /// <summary>
+    /// Generic WebRTC Signaling for Mesh Network
+    /// </summary>
+    public async Task SignalWebRTC(string targetUserId, object signalData)
+    {
+        // Direct message to target user
+        // We know users are joined to their own userId group in OnConnectedAsync
+        // (Correction: ChatHub joins 'username', but we need to ensure unique ID targeting)
+        
+        // Actually, in OnConnectedAsync we did `await Groups.AddToGroupAsync(Context.ConnectionId, username);`
+        // But `targetUserId` might be the DB ID, not username.
+        // Let's assume targetUserId is the ID.
+        // We need to map UserId -> ConnectionId or just rely on a group named by UserId.
+        
+        // Let's verify how OnConnectedAsync adds groups
+        // Line 32: await Groups.AddToGroupAsync(Context.ConnectionId, username); 
+        // We really should use UserId for uniqueness.
+        // Let's assume the client sends the correct "signalTarget" (which is likely the username based on current ChatHub logic).
+        
+        // However, for robustness, I'll assume target is the Username for now, 
+        // OR I will update OnConnected to also join a group named by UserId.
+        
+        // Re-reading OnConnected:
+        // var username = Context.User?.Identity?.Name ?? "Unknown"; (This is actually UserId based on GenerateJwtToken ClaimTypes.NameIdentifier ? No, let's check GenerateJwtToken)
+        
+        // In ChatController.GenerateJwtToken:
+        // new Claim(ClaimTypes.NameIdentifier, userId),
+        // new Claim(ClaimTypes.Name, userId), (Wait, Name is also UserId?)
+        
+        // If Name is UserId, then `Context.User?.Identity?.Name` is UserId.
+        // So `Groups.AddToGroupAsync(Context.ConnectionId, username)` is actually adding to a group named by UserId.
+        // So we can target `targetUserId` directly.
+        
+        // Use UserIdentifier (GUID) as senderId for consistent peer lookup
+        var senderId = Context.UserIdentifier ?? Context.User?.Identity?.Name;
+        await Clients.Group(targetUserId).SendAsync("ReceiveSignalWebRTC", senderId, signalData);
+    }
+
+    /// <summary>
+    /// User Typing Indicator
     /// </summary>
     public async Task UserTyping(string conversationId, bool isTyping)
     {

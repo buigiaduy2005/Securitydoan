@@ -147,3 +147,24 @@ public class ChatAuditLog
     public string? LinkedAgentId { get; set; }
     public string? AgentStatus { get; set; } // Online/Offline at the time
 }
+
+/// <summary>
+/// Admin Feed Post
+/// </summary>
+public class FeedPost
+{
+    [BsonId]
+    [BsonRepresentation(BsonType.ObjectId)]
+    public string? Id { get; set; }
+
+    public string Content { get; set; } = string.Empty;
+    public string? ImageUrl { get; set; }
+    
+    public string AuthorId { get; set; } = string.Empty;
+    public string AuthorName { get; set; } = "Admin";
+    public string? AuthorAvatar { get; set; } // Optional: URL or Icon name
+
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+    public int Likes { get; set; } = 0;
+    public int Comments { get; set; } = 0;
+}
