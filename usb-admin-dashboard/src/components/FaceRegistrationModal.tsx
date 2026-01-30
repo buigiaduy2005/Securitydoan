@@ -2,18 +2,17 @@ import React, { useRef, useState, useEffect } from 'react';
 import { Modal, Button, message, Spin, Space } from 'antd';
 import { CameraOutlined, SaveOutlined, ReloadOutlined } from '@ant-design/icons';
 // import * as faceapi from 'face-api.js';
-import { loadFaceApiModels, detectFace, descriptorToString, isSmiling, getHeadPitch } from '../utils/faceApiUtils';
+import { loadFaceApiModels, detectFace, descriptorToString, createMotionDetector } from '../utils/faceApiUtils';
 import { chatApi } from '../services/chatApi';
 
 // Text translation map
 const CHALLENGE_TEXT = {
-    'Smile': 'Cười tươi (Giữ 3 giây)',
-    'Nod': 'Gật đầu nhẹ / Cúi xuống (Giữ 3 giây)'
+    'Motion': 'Giơ tay / Vẫy tay để xác minh'
 };
 
-type ChallengeType = 'Smile' | 'Nod';
-// Specific sequence as requested
-const CHALLENGE_SEQUENCE: ChallengeType[] = ['Smile', 'Nod'];
+type ChallengeType = 'Motion';
+// Specific sequence as requested: Just 1 step
+const CHALLENGE_SEQUENCE: ChallengeType[] = ['Motion'];
 
 interface FaceRegistrationModalProps {
     visible: boolean;
@@ -23,6 +22,7 @@ interface FaceRegistrationModalProps {
 }
 
 const FaceRegistrationModal: React.FC<FaceRegistrationModalProps> = ({ visible, onClose, userId, username }) => {
+    const [messageApi, contextHolder] = message.useMessage();
     const videoRef = useRef<HTMLVideoElement>(null);
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const [loadingModels, setLoadingModels] = useState(true);
@@ -31,11 +31,14 @@ const FaceRegistrationModal: React.FC<FaceRegistrationModalProps> = ({ visible, 
     const [stream, setStream] = useState<MediaStream | null>(null);
 
     // Liveness State
-    const [livenessStep, setLivenessStep] = useState(0); // 0: Idle, 1..N: Challenges, Last: Verified
+    const [livenessStep, setLivenessStep] = useState(0); // 0: Idle, 1: Challenge, 2: Verified (Done)
     const [currentChallengeIndex, setCurrentChallengeIndex] = useState(0);
     const [verificationMessage, setVerificationMessage] = useState('Giữ khuôn mặt ở giữa camera');
     const [progress, setProgress] = useState(0); // 0 to 100%
     const [detectionInterval, setDetectionInterval] = useState<number | null>(null);
+
+    // Motion detector ref
+    const motionDetectorRef = useRef<any>(null);
 
     // Refs for holding duration state (avoids stale closures in interval)
     const holdStartTimeRef = useRef<number | null>(null);
@@ -60,6 +63,9 @@ const FaceRegistrationModal: React.FC<FaceRegistrationModalProps> = ({ visible, 
     }, [stream, videoRef.current]);
 
     const startLivenessCheck = () => {
+        // Initialize motion detector
+        motionDetectorRef.current = createMotionDetector();
+
         setLivenessStep(1);
         setCurrentChallengeIndex(0);
         updateChallengeMessage(0);
@@ -69,14 +75,14 @@ const FaceRegistrationModal: React.FC<FaceRegistrationModalProps> = ({ visible, 
 
     const updateChallengeMessage = (index: number) => {
         const challenge = CHALLENGE_SEQUENCE[index];
-        setVerificationMessage(`Bước ${index + 1}/3: ${CHALLENGE_TEXT[challenge]}`);
+        setVerificationMessage(CHALLENGE_TEXT[challenge]);
     };
 
     const startCamera = async () => {
         setLoadingModels(true);
         const modelsLoaded = await loadFaceApiModels();
         if (!modelsLoaded) {
-            message.error('Không tải được AI Models');
+            messageApi.error('Không tải được AI Models');
             setLoadingModels(false);
             return;
         }
@@ -89,9 +95,13 @@ const FaceRegistrationModal: React.FC<FaceRegistrationModalProps> = ({ visible, 
             const mediaStream = await navigator.mediaDevices.getUserMedia({ video: true });
             setStream(mediaStream);
             // srcObject assignment moved to useEffect
-        } catch (error) {
+        } catch (error: any) {
             console.error('Camera error:', error);
-            message.error('Không thể truy cập Camera. Hãy đảm bảo bạn dùng Chrome và truy cập qua HTTPS hoặc Localhost.');
+            if (error.name === 'NotAllowedError' || error.name === 'PermissionDeniedError') {
+                messageApi.error('Quyền truy cập Camera bị từ chối. Vui lòng cấp quyền trong cài đặt trình duyệt (biểu tượng ổ khóa/cảnh báo trên thanh địa chỉ).');
+            } else {
+                messageApi.error('Không thể truy cập Camera. Hãy đảm bảo bạn truy cập qua HTTPS hoặc Localhost.');
+            }
         }
     };
 
@@ -109,7 +119,7 @@ const FaceRegistrationModal: React.FC<FaceRegistrationModalProps> = ({ visible, 
 
     // Continuous Detection Loop for Liveness
     useEffect(() => {
-        if (!stream || !videoRef.current || livenessStep === 0 || livenessStep === 4) return;
+        if (!stream || !videoRef.current || livenessStep === 0 || livenessStep === 2) return;
 
         const interval = window.setInterval(async () => {
             if (!videoRef.current) return;
@@ -121,15 +131,16 @@ const FaceRegistrationModal: React.FC<FaceRegistrationModalProps> = ({ visible, 
                 return;
             }
 
-            const landmarks = detection.landmarks;
-            const currentChallenge = CHALLENGE_SEQUENCE[currentChallengeIndex]; // Derive from state
+            // Check motion
             let challengePassed = false;
+            let motionScore = 0;
 
-            // Check conditions
-            if (currentChallenge === 'Smile') {
-                if (isSmiling(landmarks)) challengePassed = true;
-            } else if (currentChallenge === 'Nod') {
-                if (getHeadPitch(landmarks) === 'Down') challengePassed = true;
+            if (motionDetectorRef.current) {
+                motionScore = motionDetectorRef.current.checkMotion(videoRef.current);
+                // Threshold: Experimentally, waving hand creates > 0.05 score easily
+                if (motionScore > 0.02) {
+                    challengePassed = true;
+                }
             }
 
             if (challengePassed) {
@@ -138,38 +149,33 @@ const FaceRegistrationModal: React.FC<FaceRegistrationModalProps> = ({ visible, 
                 }
 
                 const elapsed = Date.now() - holdStartTimeRef.current;
-                const percent = Math.min((elapsed / 5000) * 100, 100);
+                // Require shorter duration for hand wave (e.g. 1.5s is enough to prove liveness)
+                const REQUIRED_DURATION = 1500;
+                const percent = Math.min((elapsed / REQUIRED_DURATION) * 100, 100);
                 setProgress(percent);
 
-                if (elapsed >= 5000) {
+                if (elapsed >= REQUIRED_DURATION) {
                     // Challenge Complete
-                    message.success('Hoàn thành bước ' + (currentChallengeIndex + 1));
                     holdStartTimeRef.current = null;
                     setProgress(0);
 
-                    if (currentChallengeIndex < CHALLENGE_SEQUENCE.length - 1) {
-                        const nextIndex = currentChallengeIndex + 1;
-                        setCurrentChallengeIndex(nextIndex);
-                        updateChallengeMessage(nextIndex);
-                    } else {
-                        // All steps done
-                        setLivenessStep(4);
-                        setVerificationMessage('Xác thực thành công! Bạn có thể chụp ảnh ngay.');
-                        message.success('Xác thực người thật thành công!');
-                    }
+                    // Done
+                    setLivenessStep(2); // 2 is Verified
+                    setVerificationMessage('Xác thực thành công! Bạn có thể chụp ảnh ngay.');
+                    messageApi.success('Xác thực người thật thành công!');
                 }
             } else {
-                // Reset if pose is broken
+                // Reset if no motion
                 holdStartTimeRef.current = null;
                 setProgress(0);
             }
 
-        }, 200);
+        }, 200); // Check faster (200ms) for motion to catch waves
 
         setDetectionInterval(interval);
         return () => clearInterval(interval);
 
-    }, [stream, livenessStep, currentChallengeIndex]);
+    }, [stream, livenessStep]);
 
     const handleCapture = async () => {
         console.log('Capture clicked');
@@ -183,17 +189,17 @@ const FaceRegistrationModal: React.FC<FaceRegistrationModalProps> = ({ visible, 
             const detection = await detectFace(videoRef.current);
             if (detection) {
                 setFaceDescriptor(detection.descriptor);
-                message.success('Face detected successfully!');
+                messageApi.success('Face detected successfully!');
 
                 // Draw face on canvas (optional feedback)
                 // const dims = faceapi.matchDimensions(canvasRef.current!, videoRef.current, true);
                 // faceapi.draw.drawDetections(canvasRef.current!, faceapi.resizeResults(detection, dims));
             } else {
-                message.warning('No face detected. Please try again.');
+                messageApi.warning('No face detected. Please try again.');
             }
         } catch (error) {
             console.error('Detection error:', error);
-            message.error('Error detecting face');
+            messageApi.error('Error detecting face');
         } finally {
             setDetecting(false);
         }
@@ -205,11 +211,11 @@ const FaceRegistrationModal: React.FC<FaceRegistrationModalProps> = ({ visible, 
         try {
             const descriptorStr = descriptorToString(faceDescriptor);
             await chatApi.registerFace(userId, descriptorStr);
-            message.success(`FaceID registered for ${username}`);
+            messageApi.success(`FaceID registered for ${username}`);
             onClose();
         } catch (error) {
             console.error('Save error:', error);
-            message.error('Failed to save FaceID');
+            messageApi.error('Failed to save FaceID');
         }
     };
 
@@ -224,6 +230,7 @@ const FaceRegistrationModal: React.FC<FaceRegistrationModalProps> = ({ visible, 
             width={600}
             destroyOnHidden
         >
+            {contextHolder}
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 }}>
                 {loadingModels ? (
                     <div style={{ height: 360, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
@@ -273,7 +280,7 @@ const FaceRegistrationModal: React.FC<FaceRegistrationModalProps> = ({ visible, 
 
                 <div style={{ width: '100%', padding: '0 20px' }}>
                     <p style={{ textAlign: 'center', fontSize: 16, fontWeight: 'bold' }}>{verificationMessage}</p>
-                    {livenessStep > 0 && livenessStep < 4 && (
+                    {livenessStep > 0 && livenessStep < 2 && (
                         <div style={{ width: '100%', background: '#eee', height: 10, borderRadius: 5, marginTop: 5 }}>
                             <div style={{
                                 width: `${progress}%`,
@@ -284,11 +291,11 @@ const FaceRegistrationModal: React.FC<FaceRegistrationModalProps> = ({ visible, 
                             }} />
                         </div>
                     )}
-                    {livenessStep === 4 && <p style={{ color: 'green', fontWeight: 'bold', textAlign: 'center' }}>✓ Đã xác minh người thật</p>}
+                    {livenessStep === 2 && <p style={{ color: 'green', fontWeight: 'bold', textAlign: 'center' }}>✓ Đã xác minh người thật</p>}
                 </div>
 
                 <Space size="large">
-                    {livenessStep < 4 ? (
+                    {livenessStep < 2 ? (
                         <Button
                             type="primary"
                             onClick={startLivenessCheck}

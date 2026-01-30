@@ -11,6 +11,7 @@ import { VideoCameraOutlined } from '@ant-design/icons';
 const { Title } = Typography;
 
 const UsersPage: React.FC = () => {
+    const [messageApi, contextHolder] = message.useMessage();
     const [users, setUsers] = useState<ChatUser[]>([]);
     const [loading, setLoading] = useState(false);
 
@@ -34,7 +35,7 @@ const UsersPage: React.FC = () => {
             const data = await chatApi.getAllUsers();
             setUsers(data);
         } catch (error) {
-            message.error('Failed to load users');
+            messageApi.error('Failed to load users');
         } finally {
             setLoading(false);
         }
@@ -51,7 +52,7 @@ const UsersPage: React.FC = () => {
             setVideoModalVisible(true);
 
             // Play ringtone? (Optional)
-            message.info(`Incoming call from ${data.callerName}`);
+            messageApi.info(`Incoming call from ${data.callerName}`);
         });
 
     }, []);
@@ -78,10 +79,10 @@ const UsersPage: React.FC = () => {
     const handleDelete = async (userId: string) => {
         try {
             await chatApi.deleteUser(userId);
-            message.success('User deleted successfully');
+            messageApi.success('User deleted successfully');
             loadUsers();
         } catch (error) {
-            message.error('Failed to delete user');
+            messageApi.error('Failed to delete user');
         }
     };
 
@@ -96,12 +97,12 @@ const UsersPage: React.FC = () => {
             const values = await form.validateFields();
             if (selectedUser) {
                 await chatApi.updateUser(selectedUser.id, { role: values.role });
-                message.success('User updated successfully');
+                messageApi.success('User updated successfully');
                 setEditModalVisible(false);
                 loadUsers();
             }
         } catch (error) {
-            message.error('Failed to update user');
+            messageApi.error('Failed to update user');
         }
     };
 
@@ -197,6 +198,7 @@ const UsersPage: React.FC = () => {
 
     return (
         <div style={{ padding: 24 }}>
+            {contextHolder}
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 24 }}>
                 <Title level={2}>
                     <UserOutlined /> User Management

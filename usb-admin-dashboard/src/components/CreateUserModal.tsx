@@ -13,6 +13,7 @@ interface CreateUserModalProps {
 
 const CreateUserModal: React.FC<CreateUserModalProps> = ({ visible, onClose, onSuccess }) => {
     const [form] = Form.useForm();
+    const [messageApi, contextHolder] = message.useMessage();
     const videoRef = useRef<HTMLVideoElement>(null);
 
     const [loadingModels, setLoadingModels] = useState(true);
@@ -36,7 +37,7 @@ const CreateUserModal: React.FC<CreateUserModalProps> = ({ visible, onClose, onS
         setLoadingModels(true);
         const modelsLoaded = await loadFaceApiModels();
         if (!modelsLoaded) {
-            message.error('Failed to load Face Recognition models');
+            messageApi.error('Failed to load Face Recognition models');
             setLoadingModels(false);
             return;
         }
@@ -48,9 +49,13 @@ const CreateUserModal: React.FC<CreateUserModalProps> = ({ visible, onClose, onS
             if (videoRef.current) {
                 videoRef.current.srcObject = mediaStream;
             }
-        } catch (error) {
+        } catch (error: any) {
             console.error('Camera error:', error);
-            message.error('Unable to access camera');
+            if (error.name === 'NotAllowedError' || error.name === 'PermissionDeniedError') {
+                messageApi.error('Camera permission denied. Please allow access in browser settings.');
+            } else {
+                messageApi.error('Unable to access camera. Check HTTPS/Localhost.');
+            }
         }
     };
 
@@ -81,9 +86,9 @@ const CreateUserModal: React.FC<CreateUserModalProps> = ({ visible, onClose, onS
             const detection = await detectFace(videoRef.current);
             if (detection) {
                 setFaceDescriptor(detection.descriptor);
-                message.success('Face captured successfully!');
+                messageApi.success('Face captured successfully!');
             } else {
-                message.warning('No face detected. Please try again.');
+                messageApi.warning('No face detected. Please try again.');
             }
         } catch (error) {
             console.error('Detection error:', error);
@@ -114,14 +119,14 @@ const CreateUserModal: React.FC<CreateUserModalProps> = ({ visible, onClose, onS
                 await chatApi.registerFace(userId, descriptorStr);
             }
 
-            message.success('User account created successfully!');
+            messageApi.success('User account created successfully!');
             onSuccess();
             onClose();
 
         } catch (error: any) {
             console.error('Creation error:', error);
             const errorMsg = error.response?.data?.error || error.message || 'Failed to create user';
-            message.error(errorMsg);
+            messageApi.error(errorMsg);
         } finally {
             setSubmitting(false);
         }
@@ -145,12 +150,13 @@ const CreateUserModal: React.FC<CreateUserModalProps> = ({ visible, onClose, onS
                     Create User
                 </Button>
             ]}
-            destroyOnClose
+        // destroyOnClose removed to fix useForm warning
         >
+            {contextHolder}
             <Row gutter={24}>
                 {/* Left: User Info Form */}
                 <Col span={10}>
-                    <Card title="User Information" size="small" bordered={false}>
+                    <Card title="User Information" size="small" variant="borderless">
                         <Form form={form} layout="vertical">
                             <Form.Item
                                 name="username"
@@ -199,7 +205,7 @@ const CreateUserModal: React.FC<CreateUserModalProps> = ({ visible, onClose, onS
 
                 {/* Right: Camera */}
                 <Col span={14}>
-                    <Card title="FaceID Registration" size="small" bordered={false}>
+                    <Card title="FaceID Registration" size="small" variant="borderless">
                         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 }}>
                             {loadingModels ? (
                                 <Spin tip="Loading AI Models..." />

@@ -24,6 +24,7 @@ const VideoCallModal: React.FC<VideoCallModalProps> = ({
     incomingCallerName,
     incomingOffer
 }) => {
+    const [messageApi, contextHolder] = message.useMessage();
     const [localStream, setLocalStream] = useState<MediaStream | null>(null);
     const [remoteStream, setRemoteStream] = useState<MediaStream | null>(null);
     const [isMuted, setIsMuted] = useState(false);
@@ -85,12 +86,12 @@ const VideoCallModal: React.FC<VideoCallModalProps> = ({
         });
 
         signalRService.onCallRejected(() => {
-            message.info('Call rejected/ended');
+            messageApi.info('Call rejected/ended');
             onClose();
         });
 
         signalRService.onUserOffline(() => {
-            message.warning('User is offline');
+            messageApi.warning('User is offline');
             onClose();
         });
 
@@ -110,7 +111,7 @@ const VideoCallModal: React.FC<VideoCallModalProps> = ({
             return stream;
         } catch (error) {
             console.error('Error accessing media devices:', error);
-            message.error('Cannot access Camera/Microphone. Check connection (HTTPS/Localhost).');
+            messageApi.error('Cannot access Camera/Microphone. Check connection (HTTPS/Localhost).');
             return null;
         }
     };
@@ -195,9 +196,10 @@ const VideoCallModal: React.FC<VideoCallModalProps> = ({
             onCancel={onClose} // This handles X button, calls endCall via useEffect cleanup or explicitly?
             footer={null}
             width={800}
-            destroyOnClose
+            destroyOnHidden
             maskClosable={false}
         >
+            {contextHolder}
             <div style={{ position: 'relative', height: 500, background: '#000', borderRadius: 8, overflow: 'hidden' }}>
                 {/* Remote Video (Full) */}
                 <video

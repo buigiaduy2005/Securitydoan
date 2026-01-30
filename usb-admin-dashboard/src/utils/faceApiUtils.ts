@@ -7,20 +7,55 @@ const MODEL_URL = '/models';
 export const loadFaceApiModels = async () => {
     try {
         console.log('Loading FaceAPI models...');
-        await faceapi.nets.ssdMobilenetv1.loadFromUri(MODEL_URL);
+
+        // Attempt to initialize backend, fallback to CPU if WebGL fails
+        try {
+            await faceapi.tf.setBackend('webgl');
+            await faceapi.tf.ready();
+        } catch (e) {
+            console.warn('WebGL initialization failed, falling back to CPU', e);
+            try {
+                await faceapi.tf.setBackend('cpu');
+                await faceapi.tf.ready();
+            } catch (cpuError) {
+                console.error('CPU backend initialization failed', cpuError);
+                throw cpuError;
+            }
+        }
+
+        // Load Tiny Face Detector (much lighter than SSD Mobilenet V1)
+        await faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL);
+
+        // Keep Landmark and Recognition for features/descriptor
         await faceapi.nets.faceLandmark68Net.loadFromUri(MODEL_URL);
         await faceapi.nets.faceRecognitionNet.loadFromUri(MODEL_URL);
+
+        // Optional: Load Expression Net only if needed
+        // await faceapi.nets.faceExpressionNet.loadFromUri(MODEL_URL);
+
         console.log('FaceAPI models loaded successfully');
         return true;
-    } catch (error) {
+    } catch (error: any) {
         console.error('Error loading FaceAPI models:', error);
+        // Log fetch errors specifically
+        if (error instanceof Error) {
+            console.error('Error message:', error.message);
+            console.error('Error stack:', error.stack);
+        }
         return false;
     }
 };
 
 export const detectFace = async (videoElement: HTMLVideoElement) => {
-    // Detect single face with highest confidence
-    const detection = await faceapi.detectSingleFace(videoElement).withFaceLandmarks().withFaceDescriptor();
+    // Detect single face using TinyFaceDetector for speed
+    // inputSize: 224, 320, 416, 512, 608 (smaller = faster but less accurate)
+    // scoreThreshold: minimum confidence
+    const options = new faceapi.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.5 });
+
+    const detection = await faceapi.detectSingleFace(videoElement, options)
+        .withFaceLandmarks()
+        .withFaceDescriptor();
+
     return detection;
 };
 
@@ -102,4 +137,45 @@ export const getHeadPitch = (landmarks: any) => {
     if (ratio > 0.8) return 'Down'; // Threshold adjusted from testing observation guess
 
     return 'Center';
+};
+
+// ==========================================
+// MOTION DETECTION (Simple Frame Diff)
+// ==========================================
+export const createMotionDetector = () => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 64; // Low res for performance
+    canvas.height = 48;
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    let prevData: Uint8ClampedArray | null = null;
+
+    return {
+        checkMotion: (video: HTMLVideoElement) => {
+            if (!ctx) return 0;
+
+            // Draw current frame (scaled down)
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+            const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+
+            if (!prevData) {
+                prevData = data;
+                return 0;
+            }
+
+            let score = 0;
+            // Simple pixel diff
+            for (let i = 0; i < data.length; i += 4) {
+                const rDiff = Math.abs(data[i] - prevData[i]);
+                const gDiff = Math.abs(data[i + 1] - prevData[i + 1]);
+                const bDiff = Math.abs(data[i + 2] - prevData[i + 2]);
+                score += (rDiff + gDiff + bDiff);
+            }
+
+            prevData = data;
+
+            // Normalize: Max possible diff is 255 * 3 * numPixels
+            const maxScore = 255 * 3 * (canvas.width * canvas.height);
+            return score / maxScore;
+        }
+    };
 };

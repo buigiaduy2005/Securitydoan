@@ -22,7 +22,7 @@ public class VideoController : ControllerBase
         var user = await _chatService.GetUserByIdAsync(request.HostUserId);
         if (user == null) return BadRequest("Invalid Host User ID");
 
-        var room = _videoService.CreateRoom(user.Id, user.FullName);
+        var room = _videoService.CreateRoom(user.Id!, user.FullName!);
         return Ok(room);
     }
 
@@ -32,7 +32,7 @@ public class VideoController : ControllerBase
         var user = await _chatService.GetUserByIdAsync(request.UserId);
         if (user == null) return BadRequest("Invalid User ID");
 
-        var success = _videoService.JoinRoom(request.RoomCode, user.Id, user.FullName);
+        var success = _videoService.JoinRoom(request.RoomCode, user.Id!, user.FullName!);
         if (!success) return NotFound("Room not found");
 
         var room = _videoService.GetRoom(request.RoomCode);

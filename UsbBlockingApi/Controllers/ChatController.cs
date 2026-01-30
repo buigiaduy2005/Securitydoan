@@ -91,7 +91,7 @@ public class ChatController : ControllerBase
                 return Unauthorized(new { error = "Face not recognized" });
             }
 
-            var token = GenerateJwtToken(user.Id, user.Role);
+            var token = GenerateJwtToken(user.Id!, user.Role ?? "Employee");
 
             return Ok(new
             {
@@ -124,7 +124,7 @@ public class ChatController : ControllerBase
 
             // Note: You may want to generate a JWT token here
             // For now, just return user info
-            var token = GenerateJwtToken(user.Id, user.Role);
+            var token = GenerateJwtToken(user.Id!, user.Role ?? "Employee");
 
             return Ok(new
             {
