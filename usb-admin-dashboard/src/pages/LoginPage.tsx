@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
-import { Form, Input, Button, Card, Typography, message, Space } from 'antd';
-import { LockOutlined, UsbOutlined, UserOutlined } from '@ant-design/icons';
+import { Form, Input, Button, Card, Typography, message } from 'antd';
+import { LockOutlined, UsbOutlined } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
 import { authApi } from '../services/api';
 
 const { Title, Text } = Typography;
 
 const LoginPage: React.FC = () => {
-    const [username, setUsername] = useState('');
+    const [username] = useState('admin');
     const [password, setPassword] = useState('');
     const [loading, setLoading] = useState(false);
     const [messageApi, contextHolder] = message.useMessage();
@@ -48,8 +48,9 @@ const LoginPage: React.FC = () => {
                     backdropFilter: 'blur(10px)',
                     border: '1px solid rgba(255,255,255,0.1)',
                 }}
+
             >
-                <Space direction="vertical" size="large" style={{ width: '100%', textAlign: 'center' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', width: '100%', textAlign: 'center', gap: 24 }}>
                     <div style={{ marginBottom: 16 }}>
                         <UsbOutlined style={{ fontSize: 48, color: '#1890ff' }} />
                         <Title level={2} style={{ margin: '16px 0 8px', color: '#fff' }}>
@@ -65,25 +66,9 @@ const LoginPage: React.FC = () => {
                         onFinish={handleLogin}
                         autoComplete="off"
                         layout="vertical"
+                        initialValues={{ username: 'admin' }}
                     >
-                        <Form.Item
-                            name="username"
-                            rules={[{ required: true, message: 'Vui lòng nhập username!' }]}
-                        >
-                            <Input
-                                prefix={<UserOutlined style={{ color: 'rgba(255,255,255,0.5)' }} />}
-                                placeholder="Username"
-                                size="large"
-                                value={username}
-                                onChange={(e) => setUsername(e.target.value)}
-                                style={{
-                                    background: 'rgba(255,255,255,0.1)',
-                                    border: '1px solid rgba(255,255,255,0.2)',
-                                    borderRadius: 8,
-                                    color: 'white'
-                                }}
-                            />
-                        </Form.Item>
+                        {/* Username Hidden/Removed as per request */}
 
                         <Form.Item
                             name="password"
@@ -126,9 +111,9 @@ const LoginPage: React.FC = () => {
                     <Text style={{ color: 'rgba(255,255,255,0.4)', fontSize: 12 }}>
                         Default Password: Admin@123
                     </Text>
-                </Space>
+                </div>
             </Card>
-        </div>
+        </div >
     );
 };
 

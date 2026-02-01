@@ -1,0 +1,19 @@
+=== HƯỚNG DẪN MỞ FIREWALL (DO TỰ ĐỘNG THẤT BẠI) ===
+
+Bạn cần chạy lệnh này với quyền Quản trị viên (Admin) để cho phép máy khác truy cập.
+
+BƯỚC 1: Mở PowerShell Admin
+1. Nhấn phím Windows (Start).
+2. Gõ "powershell".
+3. Chuột phải vào "Windows PowerShell" và chọn "Run as Administrator".
+4. Chọn "Yes" nếu máy hỏi xác nhận.
+
+BƯỚC 2: Chạy lệnh mở cổng
+Copy toàn bộ khối lệnh bên dưới (bôi đen và Ctrl+C), sau đó dán (Ctrl+V) vào cửa sổ PowerShell màu xanh vừa mở:
+
+netsh advfirewall firewall add rule name="Allow_React_Frontend" dir=in action=allow protocol=TCP localport=5173 profile=private,public
+netsh advfirewall firewall add rule name="Allow_Dotnet_Backend" dir=in action=allow protocol=TCP localport=5000,5001 profile=private,public
+
+BƯỚC 3: Kiểm tra
+Sau khi chạy xong (báo 'Ok'), hãy thử dùng điện thoại hoặc máy khác truy cập lại:
+http://192.168.1.241:5173

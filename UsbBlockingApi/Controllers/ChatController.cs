@@ -7,6 +7,8 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using UsbBlockingApi.Services;
 using UsbBlockingApi.Models;
+using UsbBlockingApi.Hubs;
+using Microsoft.AspNetCore.SignalR;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
@@ -21,12 +23,14 @@ public class ChatController : ControllerBase
     private readonly ChatService _chatService;
     private readonly ILogger<ChatController> _logger;
     private readonly IConfiguration _config;
+    private readonly IHubContext<ChatHub> _hubContext;
 
-    public ChatController(ChatService chatService, ILogger<ChatController> logger, IConfiguration config)
+    public ChatController(ChatService chatService, ILogger<ChatController> logger, IConfiguration config, IHubContext<ChatHub> hubContext)
     {
         _chatService = chatService;
         _logger = logger;
         _config = config;
+        _hubContext = hubContext;
     }
 
     // ═══════════════════════════════════════════════════════════════════════
@@ -160,7 +164,8 @@ public class ChatController : ControllerBase
                 u.IsOnline,
                 u.LastSeen,
                 u.LinkedAgentId,
-            u.FaceDescriptor
+                u.FaceDescriptor,
+                u.PublicKey
             });
 
             return Ok(result);
@@ -173,14 +178,44 @@ public class ChatController : ControllerBase
     }
 
     /// <summary>
-    /// Update user info (Role, FullName, LinkedAgent)
+    /// Get user by ID
     /// </summary>
-    [HttpPut("users/{userId}")]
-    public async Task<IActionResult> UpdateUser(string userId, [FromBody] UpdateUserDto dto)
+    [HttpGet("users/{userId}")]
+    public async Task<IActionResult> GetUserById(string userId)
     {
         try
         {
-            await _chatService.UpdateUserAsync(userId, dto.FullName, dto.Role, dto.LinkedAgentId);
+            var user = await _chatService.GetUserByIdAsync(userId);
+            if (user == null) return NotFound(new { error = "User not found" });
+
+            return Ok(new
+            {
+                user.Id,
+                user.Username,
+                user.FullName,
+                user.Role,
+                user.IsOnline,
+                user.LastSeen,
+                user.LinkedAgentId,
+                user.PublicKey
+            });
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error getting user");
+            return BadRequest(new { error = ex.Message });
+        }
+    }
+
+    /// <summary>
+    /// Update user info (Role, FullName, LinkedAgent)
+    /// </summary>
+    [HttpPut("users/{userId}")]
+    public async Task<IActionResult> UpdateUser(string userId, [FromBody] UpdateUserRequest request)
+    {
+        try
+        {
+            await _chatService.UpdateUserAsync(userId, request.FullName, request.Role, request.LinkedAgentId, request.PublicKey);
             return Ok(new { message = "User updated successfully" });
         }
         catch (Exception ex)
@@ -421,11 +456,26 @@ public class ChatController : ControllerBase
     {
         try
         {
+            var users = await _chatService.GetAllUsersAsync();
+            var sender = users.FirstOrDefault(u => u.Id == dto.SenderId);
+            if (sender == null) return BadRequest(new { error = "Sender not found" });
+
             var message = await _chatService.SendMessageAsync(
                 dto.SenderId, 
                 dto.ConversationId, 
                 dto.Content, 
                 dto.Type ?? "Text");
+
+            // Broadcast via SignalR
+            await _hubContext.Clients.Group($"conversation_{dto.ConversationId}").SendAsync("ReceiveMessage", new
+            {
+                MessageId = message.Id,
+                ConversationId = message.ConversationId,
+                SenderId = message.SenderId,
+                SenderName = sender.FullName,
+                Content = message.Content,
+                Timestamp = message.Timestamp
+            });
 
             return Ok(message);
         }
@@ -496,11 +546,12 @@ public class RegisterUserDto
     public string? Role { get; set; }
 }
 
-public class UpdateUserDto
+public class UpdateUserRequest
 {
     public string? FullName { get; set; }
     public string? Role { get; set; }
     public string? LinkedAgentId { get; set; }
+    public string? PublicKey { get; set; }
 }
 
 public class LoginDto

@@ -60,6 +60,7 @@ export interface ChatUser {
     lastSeen?: string;
     linkedAgentId?: string;
     faceDescriptor?: string;
+    publicKey?: string;
 }
 
 export interface Agent {
@@ -113,7 +114,7 @@ export const chatApi = {
         return response.data;
     },
 
-    updateUser: async (userId: string, data: { fullName?: string, role?: string, linkedAgentId?: string }) => {
+    updateUser: async (userId: string, data: { fullName?: string, role?: string, linkedAgentId?: string, publicKey?: string }) => {
         const response = await chatApiClient.put(`/chat/users/${userId}`, data);
         return response.data;
     },
@@ -143,6 +144,11 @@ export const chatApi = {
 
     getAllUsers: async (): Promise<ChatUser[]> => {
         const response = await chatApiClient.get('/chat/users');
+        return response.data;
+    },
+
+    getUser: async (userId: string): Promise<ChatUser> => {
+        const response = await chatApiClient.get(`/chat/users/${userId}`);
         return response.data;
     },
 

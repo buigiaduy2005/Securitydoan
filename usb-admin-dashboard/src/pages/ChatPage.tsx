@@ -1,8 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
     Layout,
-    Card,
-    List,
     Input,
     Button,
     Typography,
@@ -13,6 +11,7 @@ import {
     Tag,
     Modal,
     Descriptions,
+    Tooltip,
 } from 'antd';
 import {
     SendOutlined,
@@ -24,7 +23,18 @@ import {
     LogoutOutlined,
     CloseOutlined,
     IdcardOutlined,
+    LockOutlined,
+    UsbOutlined,
 } from '@ant-design/icons';
+import {
+    generateKeyPair,
+    exportPrivateKey,
+    exportPublicKey,
+    importPrivateKey,
+    importPublicKey,
+    encryptMessage,
+    decryptMessage
+} from '../utils/cryptoUtils';
 import { chatApi, type ChatUser, type ChatMessage } from '../services/chatApi';
 import VideoCallModal from '../components/VideoCallModal';
 import signalRService from '../services/signalr';
@@ -41,20 +51,97 @@ const ChatPage: React.FC = () => {
     const [inputMessage, setInputMessage] = useState('');
     const [currentUserId, setCurrentUserId] = useState<string | null>(null);
     const [loading, setLoading] = useState(false);
+    const [messageApi, contextHolder] = message.useMessage();
+
+    // Crypto State
+    const [privateKey, setPrivateKey] = useState<CryptoKey | null>(null);
+    const [myPublicKey, setMyPublicKey] = useState<CryptoKey | null>(null);
 
     // Profile Modal State
     const [profileModalVisible, setProfileModalVisible] = useState(false);
 
     const messagesEndRef = useRef<HTMLDivElement>(null);
 
+    // Initialize Keys
+    useEffect(() => {
+        const initCrypto = async () => {
+            const userId = localStorage.getItem('chatUserId');
+            if (userId) {
+                setCurrentUserId(userId);
+
+                try {
+                    // 1. Get latest user data from server
+                    const allUsers = await chatApi.getAllUsers();
+                    const meOnServer = allUsers.find(u => u.id === userId);
+
+                    // 2. Check Local Keys
+                    const storedPrivateKey = localStorage.getItem(`privKey_${userId}`);
+                    const storedPublicKey = localStorage.getItem(`pubKey_${userId}`);
+
+                    if (storedPrivateKey && storedPublicKey) {
+                        try {
+                            const privKey = await importPrivateKey(storedPrivateKey);
+                            const pubKey = await importPublicKey(storedPublicKey);
+                            setPrivateKey(privKey);
+                            setMyPublicKey(pubKey);
+                            console.log('Loaded existing key pair');
+
+                            // 3. Sync with Server if missing or mismatched (FORCE SYNC)
+                            if (meOnServer && meOnServer.publicKey !== storedPublicKey) {
+                                console.log('Public Key mismatch or missing on server, updating...');
+                                await chatApi.updateUser(userId, { publicKey: storedPublicKey });
+                                messageApi.success('Đã đồng bộ lại khóa bảo mật với hệ thống');
+                            }
+                        } catch (e) {
+                            console.error('Failed to import keys, regenerating...', e);
+                            await generateAndSaveKeys(userId);
+                        }
+                    } else {
+                        await generateAndSaveKeys(userId);
+                    }
+                } catch (err) {
+                    console.error("Init crypto error", err);
+                }
+            }
+        };
+
+        initCrypto();
+    }, []);
+
+    const generateAndSaveKeys = async (userId: string) => {
+        console.log('Generating new RSA key pair...');
+        try {
+            const keyPair = await generateKeyPair();
+            const exportedPriv = await exportPrivateKey(keyPair.privateKey);
+            const exportedPub = await exportPublicKey(keyPair.publicKey);
+
+            // Save Key Pair locally
+            localStorage.setItem(`privKey_${userId}`, exportedPriv);
+            localStorage.setItem(`pubKey_${userId}`, exportedPub);
+
+            setPrivateKey(keyPair.privateKey);
+            setMyPublicKey(keyPair.publicKey);
+
+            // Upload Public Key to Server
+            await chatApi.updateUser(userId, { publicKey: exportedPub });
+            console.log('Keys generated and saved.');
+            messageApi.success('Đã tạo khóa bảo mật mới cho thiết bị này');
+        } catch (error) {
+            console.error('Key generation failed:', error);
+            messageApi.error('Lỗi khởi tạo mã hóa');
+        }
+    };
+
+    // Load users on mount and refresh periodcally
+    useEffect(() => {
+        loadUsers();
+        const interval = setInterval(loadUsers, 30000);
+        return () => clearInterval(interval);
+    }, []);
+
     // Load users on mount
     useEffect(() => {
         loadUsers();
-        // Get current user from localStorage (set by ChatLoginPage)
-        const userId = localStorage.getItem('chatUserId');
-        if (userId) {
-            setCurrentUserId(userId);
-        }
     }, []);
 
     const loadUsers = async () => {
@@ -65,7 +152,7 @@ const ChatPage: React.FC = () => {
         } catch (error: any) {
             console.error('Failed to load users:', error);
             console.error('Error response:', error.response);
-            message.error(`Failed to load users: ${error.response?.data?.error || error.message || 'Unknown error'}`);
+            messageApi.error(`Failed to load users: ${error.response?.data?.error || error.message || 'Unknown error'}`);
         }
     };
 
@@ -89,7 +176,7 @@ const ChatPage: React.FC = () => {
             setIncomingCallData(data);
             setIsIncomingCall(true);
             setVideoModalVisible(true);
-            message.info(`Incoming call from ${data.callerName}`);
+            messageApi.info(`Incoming call from ${data.callerName}`);
         };
 
         signalRService.onCallReceived(onCallReceived);
@@ -106,7 +193,10 @@ const ChatPage: React.FC = () => {
     }, [messages]);
 
     const handleUserSelect = async (user: ChatUser) => {
-        if (!currentUserId) return;
+        if (!currentUserId || !privateKey) {
+            if (!privateKey) messageApi.warning('Đang tải khóa bảo mật...');
+            return;
+        }
 
         setSelectedUser(user);
         setMessages([]); // Clear previous messages
@@ -131,53 +221,151 @@ const ChatPage: React.FC = () => {
                 setCurrentConversationId(conversation.id);
                 // 4. Load messages
                 const history = await chatApi.getConversationMessages(conversation.id);
-                setMessages(history.reverse()); // Show newest at bottom
+
+                // DECRYPT MESSAGES
+                const decryptedHistory = await Promise.all(history.map(async (msg) => {
+                    try {
+                        const decryptedContent = await decryptMessage(msg.content, privateKey, currentUserId);
+                        return { ...msg, content: decryptedContent };
+                    } catch (e) {
+                        return { ...msg, content: '🔒 Tin nhắn được bảo mật (Không thể giải mã)' };
+                    }
+                }));
+
+                setMessages(decryptedHistory.reverse()); // Show newest at bottom
             }
 
         } catch (error) {
             console.error('Error selecting user:', error);
-            message.error('Failed to load conversation');
+            messageApi.error('Failed to load conversation');
         } finally {
             setLoading(false);
         }
     };
 
     const handleSendMessage = async () => {
-        if (!inputMessage.trim() || !currentConversationId || !currentUserId) return;
+        if (!inputMessage.trim() || !currentConversationId || !currentUserId || !selectedUser) return;
+        if (!privateKey) {
+            messageApi.error('Chưa có khóa bảo mật. Vui lòng tải lại trang.');
+            return;
+        }
 
-        setLoading(true);
         try {
-            const msg = await chatApi.sendMessage(currentUserId, currentConversationId, inputMessage);
-            setMessages([...messages, msg]);
+            // 1. Prepare Keys
+            const publicKeys: { [userId: string]: CryptoKey } = {};
+
+            // 1.1 My Key
+            if (myPublicKey) {
+                publicKeys[currentUserId] = myPublicKey;
+            } else {
+                messageApi.error('Lỗi: Không tìm thấy khóa công khai của bạn.');
+                return;
+            }
+
+            // 1.2 Recipient Key
+            try {
+                const freshRecipient = await chatApi.getUser(selectedUser.id);
+                if (freshRecipient && freshRecipient.publicKey) {
+                    const recipientKey = await importPublicKey(freshRecipient.publicKey);
+                    publicKeys[selectedUser.id] = recipientKey;
+                }
+            } catch (e) {
+                const localRecipient = users.find(u => u.id === selectedUser.id);
+                if (localRecipient?.publicKey) {
+                    try { publicKeys[selectedUser.id] = await importPublicKey(localRecipient.publicKey); } catch { }
+                }
+            }
+            if (!publicKeys[selectedUser.id]) messageApi.warning('Người nhận chưa có khóa, họ sẽ không đọc được tin này.');
+
+            // 2. Encrypt
+            console.log('Encrypting keys:', Object.keys(publicKeys));
+            const encryptedContent = await encryptMessage(inputMessage, publicKeys);
+
+            // 3. Send (Backend stores as-is)
+            const msg = await chatApi.sendMessage(currentUserId, currentConversationId, encryptedContent);
+
+            // 4. Optimistic Update (Show plaintext immediately)
+            setMessages([...messages, { ...msg, content: inputMessage }]);
             setInputMessage('');
         } catch (error: any) {
-            message.error(error.response?.data?.error || 'Failed to send message');
-        } finally {
-            setLoading(false);
+            console.error('Send error:', error);
+            messageApi.error(error.response?.data?.error || 'Failed to send message');
         }
     };
 
+    // Real-time Message Listener
+    useEffect(() => {
+        const handleNewMessage = async (msg: any) => {
+            // Only handle messages for current conversation
+            if (msg.conversationId === currentConversationId) {
+                // Deduplicate: If message already exists (e.g. optimistic update), ignore
+                // We'll check inside setState to be safe, but can also check messages ref if available.
+                // Since we need to decrypt first, we can't check state immediately inside async easily.
+                // But we can check after decryption.
+
+                let content = msg.content;
+                // If it's not my message, decrypt it. If it is mine, I likely have it, or I can decrypt it too.
+                // Decrypting everything ensures data consistency.
+                if (privateKey && currentUserId) {
+                    try {
+                        content = await decryptMessage(msg.content, privateKey, currentUserId);
+                    } catch (e) {
+                        console.error('Decryption failed for RT message:', e);
+                        content = '🔒 Tin nhắn được bảo mật (Không thể giải mã)';
+                    }
+                }
+
+                setMessages(prev => {
+                    if (prev.some(m => m.id === msg.id)) return prev;
+                    return [...prev, { ...msg, content }];
+                });
+            }
+        };
+
+        signalRService.onReceiveMessage(handleNewMessage);
+
+        return () => {
+            signalRService.offReceiveMessage(handleNewMessage);
+        };
+    }, [currentConversationId, privateKey, currentUserId]); // Re-subscribe when conversation changes
+
     // Derived current user
     const currentUser = users.find(u => u.id === currentUserId);
+    const activeRecipient = selectedUser ? users.find(u => u.id === selectedUser.id) : null;
+    const recipientHasKey = !!activeRecipient?.publicKey;
 
     return (
         <Layout style={{ minHeight: '100vh', background: '#0f0f23' }}>
+            {contextHolder}
             <Header style={{
                 background: 'linear-gradient(90deg, #1a1a2e 0%, #16213e 100%)',
                 padding: '0 24px',
-                borderBottom: '1px solid rgba(255,255,255,0.1)',
                 display: 'flex',
-                justifyContent: 'space-between',
                 alignItems: 'center',
+                justifyContent: 'space-between',
+                height: 64,
+                borderBottom: '1px solid rgba(255,255,255,0.1)'
             }}>
-                <Space>
-                    <SafetyCertificateOutlined style={{ fontSize: 28, color: '#1890ff' }} />
-                    <Title level={4} style={{ margin: 0, color: '#fff' }}>
-                        InsiderChat
+                <div style={{ display: 'flex', alignItems: 'center' }}>
+                    <UsbOutlined style={{ fontSize: 24, color: '#1890ff', marginRight: 12 }} />
+                    <Title level={4} style={{ color: '#fff', margin: 0 }}>
+                        USB Security
+                        {selectedUser && (
+                            <span style={{ marginLeft: 16, fontSize: 14, fontWeight: 'normal', color: 'rgba(255,255,255,0.6)' }}>
+                                / {selectedUser.fullName}
+                                {recipientHasKey ? (
+                                    <Tooltip title="Mã hóa đầu cuối: Đã kích hoạt">
+                                        <LockOutlined style={{ color: '#52c41a', marginLeft: 8 }} />
+                                    </Tooltip>
+                                ) : (
+                                    <Tooltip title="Chưa có khóa bảo mật (Tin nhắn có thể không gửi được)">
+                                        <LockOutlined style={{ color: '#ff4d4f', marginLeft: 8 }} />
+                                    </Tooltip>
+                                )}
+                            </span>
+                        )}
                     </Title>
-                </Space>
-
-                {/* Profile Button */}
+                </div>
                 <Space style={{ cursor: 'pointer' }} onClick={() => setProfileModalVisible(true)}>
                     <Text strong style={{ color: '#fff', marginRight: 8 }}>
                         {currentUser?.fullName || 'User'}
@@ -210,12 +398,12 @@ const ChatPage: React.FC = () => {
                             onClick={async () => {
                                 try {
                                     const userId = localStorage.getItem('chatUserId');
-                                    if (!userId) return message.error('Not logged in');
+                                    if (!userId) return messageApi.error('Not logged in');
                                     const room = await chatApi.createRoom(userId);
-                                    message.success(`Created Room: ${room.code}`);
+                                    messageApi.success(`Created Room: ${room.code}`);
                                     window.location.href = `/chat/meeting/${room.code}`;
                                 } catch (error) {
-                                    message.error('Failed to create room');
+                                    messageApi.error('Failed to create room');
                                 }
                             }}
                         >
@@ -362,7 +550,7 @@ const ChatPage: React.FC = () => {
                                             {msg.content}
                                         </div>
                                         <div style={{ fontSize: 10, color: '#aaa', marginTop: 2, textAlign: msg.senderId === currentUserId ? 'right' : 'left', paddingLeft: 4, paddingRight: 4 }}>
-                                            {new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                                            {new Date(msg.timestamp).toLocaleString([], { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' })}
                                         </div>
                                     </div>
                                 ))}
@@ -404,37 +592,35 @@ const ChatPage: React.FC = () => {
                     <div style={{ padding: 16, height: '100%', display: 'flex', flexDirection: 'column' }}>
                         <Title level={5} style={{ color: '#aaa', marginBottom: 16 }}>Online Contacts</Title>
                         <div style={{ flex: 1, overflowY: 'auto' }}>
-                            <List
-                                dataSource={users}
-                                renderItem={(user) => (
-                                    <div
-                                        className="user-item"
-                                        style={{
-                                            padding: '8px 12px',
-                                            marginBottom: 4,
-                                            borderRadius: 8,
-                                            cursor: 'pointer',
-                                            background: selectedUser?.id === user.id ? 'rgba(24, 144, 255, 0.2)' : 'transparent',
-                                            transition: 'all 0.2s',
-                                            display: 'flex',
-                                            alignItems: 'center'
-                                        }}
-                                        onClick={() => handleUserSelect(user)}
-                                        onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(255,255,255,0.05)'}
-                                        onMouseLeave={(e) => e.currentTarget.style.background = selectedUser?.id === user.id ? 'rgba(24, 144, 255, 0.2)' : 'transparent'}
-                                    >
-                                        <Badge dot status={user.isOnline ? 'success' : 'default'} offset={[-4, 24]}>
-                                            <Avatar icon={<UserOutlined />} style={{ backgroundColor: user.isOnline ? '#52c41a' : '#555' }} />
-                                        </Badge>
-                                        <div style={{ marginLeft: 12, flex: 1 }}>
-                                            <Text style={{ color: '#fff', display: 'block', fontWeight: 500 }}>{user.fullName}</Text>
-                                            {user.linkedAgentId && (
-                                                <Tag color="blue" style={{ fontSize: 10, marginTop: 2, border: 'none' }}>Agent</Tag>
-                                            )}
-                                        </div>
+                            {users.filter(u => u.id !== currentUserId).map(user => (
+                                <div
+                                    key={user.id}
+                                    className="user-item"
+                                    style={{
+                                        padding: '8px 12px',
+                                        marginBottom: 4,
+                                        borderRadius: 8,
+                                        cursor: 'pointer',
+                                        background: selectedUser?.id === user.id ? 'rgba(24, 144, 255, 0.2)' : 'transparent',
+                                        transition: 'all 0.2s',
+                                        display: 'flex',
+                                        alignItems: 'center'
+                                    }}
+                                    onClick={() => handleUserSelect(user)}
+                                    onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(255,255,255,0.05)'}
+                                    onMouseLeave={(e) => e.currentTarget.style.background = selectedUser?.id === user.id ? 'rgba(24, 144, 255, 0.2)' : 'transparent'}
+                                >
+                                    <Badge dot status={user.isOnline ? 'success' : 'default'} offset={[-4, 24]}>
+                                        <Avatar icon={<UserOutlined />} style={{ backgroundColor: user.isOnline ? '#52c41a' : '#555' }} />
+                                    </Badge>
+                                    <div style={{ marginLeft: 12, flex: 1 }}>
+                                        <Text style={{ color: '#fff', display: 'block', fontWeight: 500 }}>{user.fullName}</Text>
+                                        {user.linkedAgentId && (
+                                            <Tag color="blue" style={{ fontSize: 10, marginTop: 2, border: 'none' }}>Agent</Tag>
+                                        )}
                                     </div>
-                                )}
-                            />
+                                </div>
+                            ))}
                         </div>
                     </div>
                 </Sider>
@@ -484,6 +670,38 @@ const ChatPage: React.FC = () => {
                         </Descriptions.Item>
                         <Descriptions.Item label="ID Hệ Thống">
                             <Text code copyable>{currentUser.id}</Text>
+                        </Descriptions.Item>
+                        <Descriptions.Item label="Mã hóa & Bảo mật">
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                                <div>
+                                    {myPublicKey ? (
+                                        <Tag color="success" icon={<LockOutlined />}>Đã có khóa bảo mật</Tag>
+                                    ) : (
+                                        <Tag color="error">Chưa có khóa</Tag>
+                                    )}
+                                </div>
+                                <Button
+                                    size="small"
+                                    type="dashed"
+                                    danger
+                                    icon={<SafetyCertificateOutlined />}
+                                    onClick={async () => {
+                                        Modal.confirm({
+                                            title: 'Tạo lại khóa bảo mật?',
+                                            content: 'Hành động này sẽ tạo cặp khóa mới. Bạn sẽ không thể giải mã các tin nhắn cũ được gửi bằng khóa cũ nữa. Bạn có chắc chắn không?',
+                                            okText: 'Tạo lại khóa',
+                                            cancelText: 'Hủy',
+                                            onOk: async () => {
+                                                if (currentUser?.id) {
+                                                    await generateAndSaveKeys(currentUser.id);
+                                                }
+                                            }
+                                        });
+                                    }}
+                                >
+                                    Tạo lại khóa bảo mật
+                                </Button>
+                            </div>
                         </Descriptions.Item>
                     </Descriptions>
                 ) : (

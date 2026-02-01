@@ -11,12 +11,16 @@ using BCrypt.Net;
 
 namespace UsbBlockingApi.Services;
 
+using System.Security.Cryptography;
+using System.Text;
+
+
 public class ChatService
 {
     private readonly ChatDbContext _chatDb;
     private readonly ILogger<ChatService> _logger;
 
-    public ChatService(ChatDbContext chatDb, ILogger<ChatService> logger)
+    public ChatService(ChatDbContext chatDb, ILogger<ChatService> logger, IConfiguration config)
     {
         _chatDb = chatDb;
         _logger = logger;
@@ -90,7 +94,7 @@ public class ChatService
     }
 
     
-    public async Task UpdateUserAsync(string userId, string? fullName, string? role, string? linkedAgentId)
+    public async Task UpdateUserAsync(string userId, string? fullName, string? role, string? linkedAgentId, string? publicKey = null)
     {
         var user = await GetUserByIdAsync(userId);
         if (user == null) throw new Exception("User not found");
@@ -99,6 +103,11 @@ public class ChatService
             .Set(u => u.FullName, fullName ?? user.FullName)
             .Set(u => u.Role, role ?? user.Role)
             .Set(u => u.LinkedAgentId, linkedAgentId ?? user.LinkedAgentId); // Only update if provided
+        
+        if (!string.IsNullOrEmpty(publicKey))
+        {
+            update = update.Set(u => u.PublicKey, publicKey);
+        }
 
         await _chatDb.ChatUsers.UpdateOneAsync(u => u.Id == userId, update);
         _logger.LogInformation("Updated user: {Username}", user.Username);
@@ -258,7 +267,7 @@ public class ChatService
         {
             ConversationId = conversationId,
             SenderId = senderId,
-            Content = content,
+            Content = content, // Store as-is (Client encrypts it)
             Type = type
         };
 

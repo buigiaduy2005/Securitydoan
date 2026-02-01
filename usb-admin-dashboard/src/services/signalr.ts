@@ -203,8 +203,22 @@ class SignalRService {
         this.chatConnection?.on('OnCallRejected', callback);
     }
     onUserOffline(callback: (targetUserId: string) => void): void {
-        this.chatConnection?.on('OnUserOffline', callback); // ChatHub sends this too
-        // AND UsbHub sends it? Only ChatHub sends 'UserOffline'.
+        this.chatConnection?.on('OnUserOffline', callback);
+        this.chatConnection?.on('useroffline', callback); // Handle lowercase warning
+        this.chatConnection?.on('UserOffline', callback);
+    }
+
+    onUserOnline(callback: (targetUserId: string) => void): void {
+        this.chatConnection?.on('UserOnline', callback);
+        this.chatConnection?.on('useronline', callback); // Handle lowercase warning
+    }
+
+    onReceiveMessage(callback: (message: any) => void): void {
+        this.chatConnection?.on('ReceiveMessage', callback);
+    }
+
+    offReceiveMessage(callback: (message: any) => void): void {
+        this.chatConnection?.off('ReceiveMessage', callback);
     }
 
     onUserJoinedVideo(callback: (data: { username: string, userId: string }) => void): void {

@@ -86,13 +86,17 @@ const VideoCallModal: React.FC<VideoCallModalProps> = ({
         });
 
         signalRService.onCallRejected(() => {
-            messageApi.info('Call rejected/ended');
-            onClose();
+            setTimeout(() => {
+                messageApi.info('Call rejected/ended');
+                onClose();
+            }, 0);
         });
 
         signalRService.onUserOffline(() => {
-            messageApi.warning('User is offline');
-            onClose();
+            setTimeout(() => {
+                messageApi.warning('User is offline');
+                onClose();
+            }, 0);
         });
 
         return () => {
