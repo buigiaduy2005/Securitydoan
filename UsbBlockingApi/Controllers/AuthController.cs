@@ -9,6 +9,7 @@ using System.Text;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
 using UsbBlockingApi.Services;
+using Microsoft.AspNetCore.Authorization;
 
 namespace UsbBlockingApi.Controllers;
 
@@ -106,6 +107,25 @@ public class AuthController : ControllerBase
         });
     }
 
+    /// <summary>
+    /// Renew Token (Keep Alive)
+    /// </summary>
+    [HttpPost("renew")]
+    [Authorize] // Requires valid existing token
+    public IActionResult Renew()
+    {
+        var username = User.Identity?.Name;
+        var role = User.FindFirst(ClaimTypes.Role)?.Value;
+
+        if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(role))
+        {
+            return Unauthorized();
+        }
+
+        var token = GenerateJwtToken(username, role);
+        return Ok(new { token });
+    }
+
     private string GenerateJwtToken(string username, string role)
     {
         var key = new SymmetricSecurityKey(
@@ -121,11 +141,17 @@ public class AuthController : ControllerBase
             new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
         };
 
+        // Get expiry from config, default to 60 minutes if not set
+        if (!int.TryParse(_config["Jwt:ExpireMinutes"], out int expireMinutes))
+        {
+            expireMinutes = 60;
+        }
+
         var token = new JwtSecurityToken(
             issuer: _config["Jwt:Issuer"] ?? "UsbBlockingApi",
             audience: _config["Jwt:Audience"] ?? "UsbBlockingClients",
             claims: claims,
-            expires: role == "Admin" ? DateTime.UtcNow.AddDays(1) : DateTime.UtcNow.AddDays(7),
+            expires: DateTime.UtcNow.AddMinutes(expireMinutes),
             signingCredentials: credentials);
 
         return new JwtSecurityTokenHandler().WriteToken(token);

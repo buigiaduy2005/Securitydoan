@@ -299,29 +299,103 @@ public class ChatController : ControllerBase
     // FEED ENDPOINTS
     // ═══════════════════════════════════════════════════════════════════════
 
-    [HttpPost("posts")]
-    public async Task<IActionResult> CreatePost([FromBody] CreatePostRequest request)
+    // FEED ENDPOINTS
+    // ═══════════════════════════════════════════════════════════════════════════
+
+    [HttpPost("upload")]
+    public async Task<IActionResult> UploadImage(IFormFile file)
     {
+        if (file == null || file.Length == 0)
+            return BadRequest(new { error = "No file uploaded" });
+
         try
         {
-            // Verify user is Admin (or just authenticated for now, logic in service handles role checks if needed)
-            // Ideally we check User.FindFirst(ClaimTypes.Role)?.Value == "Admin"
-            
-            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-            if (userId == null) return Unauthorized();
+            // Ensure uploads directory exists
+            var uploadsDir = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "uploads");
+            if (!Directory.Exists(uploadsDir))
+                Directory.CreateDirectory(uploadsDir);
 
-            var user = await _chatService.GetUserByIdAsync(userId);
-            if (user == null || user.Role != "Admin") 
+            // Generate unique filename
+            var fileName = $"{Guid.NewGuid()}{Path.GetExtension(file.FileName)}";
+            var filePath = Path.Combine(uploadsDir, fileName);
+
+            using (var stream = new FileStream(filePath, FileMode.Create))
             {
-                return Forbid("Only Admins can create posts.");
+                await file.CopyToAsync(stream);
             }
 
-            var post = await _chatService.CreatePostAsync(userId, request.Content, request.ImageUrl);
-            return Ok(post);
+            // Return relative URL
+            // Assumes client can access http://host:port/uploads/filename
+            var fileUrl = $"/uploads/{fileName}";
+            return Ok(new { url = fileUrl });
         }
         catch (Exception ex)
         {
+            _logger.LogError(ex, "Error uploading file");
             return BadRequest(new { error = ex.Message });
+        }
+    }
+
+    [HttpPost("posts")]
+    public async Task<IActionResult> CreatePost([FromBody] CreatePostRequest request)
+    {
+        _logger.LogInformation("CreatePost initiated. Content: {Content}", request.Content);
+        try
+        {
+            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            var role = User.FindFirst(ClaimTypes.Role)?.Value;
+
+            _logger.LogInformation("CreatePost: UserId from token: {UserId}, Role: {Role}", userId, role);
+
+            if (userId == null) 
+            {
+                _logger.LogWarning("CreatePost: UserId is null");
+                return Unauthorized();
+            }
+
+            // Test if User ID is valid ObjectId
+            if (!MongoDB.Bson.ObjectId.TryParse(userId, out _))
+            {
+                 _logger.LogWarning("CreatePost: UserId '{UserId}' is NOT a valid ObjectId", userId);
+            }
+
+            // Attempt to find user in Chat DB
+            ChatUser? user = null;
+            try 
+            {
+                user = await _chatService.GetUserByIdAsync(userId);
+                _logger.LogInformation("CreatePost: GetUserByIdAsync returned: {User}", user == null ? "null" : user.Username);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "CreatePost: Error in GetUserByIdAsync");
+                // Don't throw, try fallback
+            }
+            
+            if (user != null)
+            {
+                 _logger.LogInformation("CreatePost: User found in Chat DB. Creating standard post.");
+                 var post = await _chatService.CreatePostAsync(userId, request.Content, request.ImageUrl);
+                 return Ok(post);
+            }
+            else
+            {
+                _logger.LogInformation("CreatePost: User NOT found in Chat DB. Checking claims.");
+                if (role == "Admin")
+                {
+                    _logger.LogInformation("CreatePost: User is Admin. Creating System Post.");
+                    var post = await _chatService.CreateSystemPostAsync(userId, request.Content, request.ImageUrl);
+                    return Ok(post);
+                }
+                
+                _logger.LogWarning("CreatePost: User not found and not Admin. Unauthorized.");
+                return Unauthorized();
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "CreatePost CRITICAL Error");
+            return BadRequest(new { error = ex.Message, stack = ex.StackTrace, source = ex.Source });
         }
     }
 

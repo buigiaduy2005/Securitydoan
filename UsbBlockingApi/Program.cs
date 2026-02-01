@@ -11,6 +11,16 @@ using MongoDB.Bson.Serialization.Conventions;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Explicitly configure Kestrel to listen on all interfaces
+builder.WebHost.ConfigureKestrel(serverOptions =>
+{
+    serverOptions.ListenAnyIP(5000); // HTTP
+    serverOptions.ListenAnyIP(5001, listenOptions =>
+    {
+        listenOptions.UseHttps(); // HTTPS
+    });
+});
+
 // Register MongoDB Conventions (CamelCase + IgnoreExtraElements)
 var pack = new ConventionPack
 {
@@ -95,6 +105,7 @@ if (app.Environment.IsDevelopment())
 app.UseCors();
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseStaticFiles(); // Enable serving files from wwwroot
 
 app.MapControllers();
 app.MapHub<UsbHub>("/hubs/usb");

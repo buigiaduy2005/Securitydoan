@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Layout, Card, Form, Input, Button, Typography, Space, message, Tag } from 'antd';
-import { UserOutlined, LockOutlined, SafetyCertificateOutlined, SecurityScanOutlined, ScanOutlined } from '@ant-design/icons';
+import { Card, Form, Input, Button, Typography, Space, message } from 'antd';
+import { UserOutlined, LockOutlined, SafetyCertificateOutlined, ScanOutlined } from '@ant-design/icons';
 import { chatApi } from '../services/chatApi';
 import FaceLoginModal from '../components/FaceLoginModal';
 
@@ -13,6 +13,7 @@ interface LoginFormValues {
 }
 
 const ChatLoginPage: React.FC = () => {
+    const [messageApi, contextHolder] = message.useMessage();
     const [loading, setLoading] = useState(false);
     const [faceModalVisible, setFaceModalVisible] = useState(false);
     const navigate = useNavigate();
@@ -27,7 +28,7 @@ const ChatLoginPage: React.FC = () => {
             localStorage.setItem('token', user.token);
         }
 
-        message.success({
+        messageApi.success({
             content: `✅ Đăng nhập thành công bằng FaceID! Chào mừng ${user.fullName} (${user.role})`,
             duration: 3,
         });
@@ -54,7 +55,7 @@ const ChatLoginPage: React.FC = () => {
                 localStorage.setItem('chatToken', response.token);
             }
 
-            message.success({
+            messageApi.success({
                 content: `✅ Đăng nhập thành công! Chào mừng ${response.fullName} (${response.role})`,
                 duration: 3,
             });
@@ -76,7 +77,7 @@ const ChatLoginPage: React.FC = () => {
                 errorMessage = `❌ Lỗi: ${error.message}`;
             }
 
-            message.error({
+            messageApi.error({
                 content: errorMessage,
                 duration: 4,
             });
@@ -101,6 +102,7 @@ const ChatLoginPage: React.FC = () => {
                     boxShadow: '0 8px 32px rgba(0, 0, 0, 0.5)',
                 }}
             >
+                {contextHolder}
                 <Space direction="vertical" size={24} style={{ width: '100%', textAlign: 'center' }}>
                     {/* Logo & Title */}
                     <div>

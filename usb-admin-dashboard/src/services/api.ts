@@ -100,6 +100,11 @@ export const authApi = {
     const response = await api.post('/auth/register', { username, password, role });
     return response.data;
   },
+
+  renew: async (): Promise<LoginResponse> => {
+    const response = await api.post('/auth/renew');
+    return response.data;
+  },
 };
 
 // USB APIs

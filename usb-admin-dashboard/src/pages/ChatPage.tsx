@@ -11,6 +11,8 @@ import {
     Avatar,
     message,
     Tag,
+    Modal,
+    Descriptions,
 } from 'antd';
 import {
     SendOutlined,
@@ -21,6 +23,7 @@ import {
     VideoCameraOutlined,
     LogoutOutlined,
     CloseOutlined,
+    IdcardOutlined,
 } from '@ant-design/icons';
 import { chatApi, type ChatUser, type ChatMessage } from '../services/chatApi';
 import VideoCallModal from '../components/VideoCallModal';
@@ -38,6 +41,10 @@ const ChatPage: React.FC = () => {
     const [inputMessage, setInputMessage] = useState('');
     const [currentUserId, setCurrentUserId] = useState<string | null>(null);
     const [loading, setLoading] = useState(false);
+
+    // Profile Modal State
+    const [profileModalVisible, setProfileModalVisible] = useState(false);
+
     const messagesEndRef = useRef<HTMLDivElement>(null);
 
     // Load users on mount
@@ -150,6 +157,9 @@ const ChatPage: React.FC = () => {
         }
     };
 
+    // Derived current user
+    const currentUser = users.find(u => u.id === currentUserId);
+
     return (
         <Layout style={{ minHeight: '100vh', background: '#0f0f23' }}>
             <Header style={{
@@ -167,9 +177,15 @@ const ChatPage: React.FC = () => {
                     </Title>
                 </Space>
 
-                {/* Search Bar or Profile could go here if needed, keeping minimal for now */}
-                <Space>
-                    <Avatar icon={<UserOutlined />} style={{ backgroundColor: '#1890ff' }} />
+                {/* Profile Button */}
+                <Space style={{ cursor: 'pointer' }} onClick={() => setProfileModalVisible(true)}>
+                    <Text strong style={{ color: '#fff', marginRight: 8 }}>
+                        {currentUser?.fullName || 'User'}
+                    </Text>
+                    <Avatar
+                        icon={<UserOutlined />}
+                        style={{ backgroundColor: '#1890ff' }}
+                    />
                 </Space>
             </Header>
 
@@ -218,6 +234,16 @@ const ChatPage: React.FC = () => {
                             Join Meeting
                         </Button>
 
+                        <Button
+                            type="text"
+                            block
+                            style={{ color: '#fff', textAlign: 'left', marginBottom: 4, height: 48, fontSize: 16 }}
+                            icon={<IdcardOutlined />}
+                            onClick={() => setProfileModalVisible(true)}
+                        >
+                            My Profile
+                        </Button>
+
                         <div style={{ height: 1, background: '#2a2a2a', margin: '16px 0' }} />
 
                         {localStorage.getItem('chatUserRole') === 'Admin' && (
@@ -240,7 +266,7 @@ const ChatPage: React.FC = () => {
                             icon={<LogoutOutlined />}
                             onClick={() => {
                                 localStorage.clear();
-                                window.location.href = '/chat/login';
+                                window.location.href = `/chat/login`;
                             }}
                         >
                             Logout
@@ -422,6 +448,50 @@ const ChatPage: React.FC = () => {
                 incomingCallerName={incomingCallData?.callerName}
                 incomingOffer={incomingCallData?.offer}
             />
+
+            {/* PROFILE MODAL */}
+            <Modal
+                title="Hồ Sơ Của Tôi"
+                open={profileModalVisible}
+                onCancel={() => setProfileModalVisible(false)}
+                footer={[
+                    <Button key="close" onClick={() => setProfileModalVisible(false)}>
+                        Đóng
+                    </Button>
+                ]}
+                centered
+            >
+                {currentUser ? (
+                    <Descriptions column={1} bordered>
+                        <Descriptions.Item label="Họ và Tên">{currentUser.fullName}</Descriptions.Item>
+                        <Descriptions.Item label="Username">{currentUser.username}</Descriptions.Item>
+                        <Descriptions.Item label="Vai trò">
+                            <Tag color={currentUser.role === 'Admin' ? 'red' : 'blue'}>{currentUser.role}</Tag>
+                        </Descriptions.Item>
+                        <Descriptions.Item label="Phòng ban / Máy">
+                            {currentUser.linkedAgentId ? (
+                                <Tag color="orange">{currentUser.linkedAgentId}</Tag>
+                            ) : (
+                                <Text type="secondary">Chưa liên kết</Text>
+                            )}
+                        </Descriptions.Item>
+                        <Descriptions.Item label="Face ID">
+                            {currentUser.faceDescriptor ? (
+                                <Tag color="green">Đã kích hoạt</Tag>
+                            ) : (
+                                <Tag color="default">Chưa đăng ký</Tag>
+                            )}
+                        </Descriptions.Item>
+                        <Descriptions.Item label="ID Hệ Thống">
+                            <Text code copyable>{currentUser.id}</Text>
+                        </Descriptions.Item>
+                    </Descriptions>
+                ) : (
+                    <div style={{ textAlign: 'center', padding: 20 }}>
+                        <Text>Đang tải thông tin...</Text>
+                    </div>
+                )}
+            </Modal>
         </Layout >
     );
 };

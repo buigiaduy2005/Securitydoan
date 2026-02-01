@@ -4,6 +4,8 @@
 // ═══════════════════════════════════════════════════════════════════════════
 
 using MongoDB.Driver;
+
+using MongoDB.Bson;
 using UsbBlockingApi.Models;
 using BCrypt.Net;
 
@@ -83,6 +85,7 @@ public class ChatService
 
     public async Task<ChatUser?> GetUserByIdAsync(string userId)
     {
+        if (!ObjectId.TryParse(userId, out _)) return null;
         return await _chatDb.ChatUsers.Find(u => u.Id == userId).FirstOrDefaultAsync();
     }
 
@@ -321,9 +324,6 @@ public class ChatService
         var author = await GetUserByIdAsync(authorId);
         if (author == null) throw new Exception("Author not found");
 
-        // Only Admin/Manager can post? (Let's assume caller checks role, or we check here)
-        // For now, simple implementation
-        
         var post = new FeedPost
         {
             AuthorId = authorId,
@@ -336,6 +336,24 @@ public class ChatService
         await _chatDb.FeedPosts.InsertOneAsync(post);
         return post;
     }
+
+    public async Task<FeedPost> CreateSystemPostAsync(string adminId, string content, string? imageUrl = null)
+    {
+        var post = new FeedPost
+        {
+            AuthorId = adminId,
+            AuthorName = "Admin System",
+            AuthorAvatar = "",
+            Content = content,
+            ImageUrl = imageUrl,
+            CreatedAt = DateTime.UtcNow
+        };
+
+        await _chatDb.FeedPosts.InsertOneAsync(post);
+        return post;
+    }
+
+
 
     public async Task<List<FeedPost>> GetPostsAsync(int limit = 50)
     {

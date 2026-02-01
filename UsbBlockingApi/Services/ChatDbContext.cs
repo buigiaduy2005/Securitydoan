@@ -65,6 +65,12 @@ public class ChatDbContext
                 new CreateIndexModel<Conversation>(
                     Builders<Conversation>.IndexKeys.Descending(x => x.LastMessageAt)));
 
+            // FeedPost indexes
+            var postsCollection = FeedPosts;
+            postsCollection.Indexes.CreateOne(
+                new CreateIndexModel<FeedPost>(
+                    Builders<FeedPost>.IndexKeys.Descending(x => x.CreatedAt)));
+
             _logger.LogDebug("Chat database indexes created");
         }
         catch (Exception ex)

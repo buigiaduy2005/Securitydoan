@@ -2,8 +2,16 @@ import * as signalR from '@microsoft/signalr';
 import type { UsbRequest } from './api';
 
 const getBaseUrl = () => {
+    // Priority: VITE_API_URL from .env
+    if (import.meta.env.VITE_API_URL) {
+        // Remove /api suffix if present to get base host
+        return import.meta.env.VITE_API_URL.replace('/api', '');
+    }
     const hostname = window.location.hostname;
-    return `http://${hostname}:5000`;
+    const protocol = window.location.protocol;
+    // Use port 5001 for HTTPS, 5000 for HTTP
+    const port = protocol === 'https:' ? 5001 : 5000;
+    return `${protocol}//${hostname}:${port}`;
 };
 
 const BASE_URL = getBaseUrl();

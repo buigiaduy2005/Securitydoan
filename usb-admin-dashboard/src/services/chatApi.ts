@@ -7,8 +7,14 @@ import axios from 'axios';
 
 // Create separate axios instance for Chat (no Dashboard auth interceptor)
 const getBaseUrl = () => {
+    if (import.meta.env.VITE_API_URL) {
+        return import.meta.env.VITE_API_URL;
+    }
     const hostname = window.location.hostname;
-    return `http://${hostname}:5000/api`;
+    const protocol = window.location.protocol;
+    // Use port 5001 for HTTPS, 5000 for HTTP
+    const port = protocol === 'https:' ? 5001 : 5000;
+    return `${protocol}//${hostname}:${port}/api`;
 };
 
 const chatApiClient = axios.create({
@@ -203,6 +209,15 @@ export const chatApi = {
     },
 
     // Feed
+    uploadImage: async (file: File) => {
+        const formData = new FormData();
+        formData.append('file', file);
+        const response = await chatApiClient.post('/chat/upload', formData, {
+            headers: { 'Content-Type': 'multipart/form-data' }
+        });
+        return response.data.url;
+    },
+
     createPost: async (content: string, imageUrl?: string) => {
         const response = await chatApiClient.post('/chat/posts', { content, imageUrl });
         return response.data;

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("UsbBlockingApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+081ecb3f68483f48a18dcec159178c78ac2bb886")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+14b20ff0c726cbba98e2491aaa4d7681e85a4059")]
 [assembly: System.Reflection.AssemblyProductAttribute("UsbBlockingApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("UsbBlockingApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -53,3 +53,5 @@ C:\SECURITY\UsbBlockingApi\obj\Debug\net8.0\refint\UsbBlockingApi.dll
 C:\SECURITY\UsbBlockingApi\obj\Debug\net8.0\UsbBlockingApi.pdb
 C:\SECURITY\UsbBlockingApi\obj\Debug\net8.0\UsbBlockingApi.genruntimeconfig.cache
 C:\SECURITY\UsbBlockingApi\obj\Debug\net8.0\ref\UsbBlockingApi.dll
+C:\SECURITY\UsbBlockingApi\obj\Debug\net8.0\UsbBlockingApi.sourcelink.json
+C:\SECURITY\UsbBlockingApi\bin\Debug\net8.0\UsbBlockingApi.staticwebassets.runtime.json

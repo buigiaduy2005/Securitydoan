@@ -11,12 +11,27 @@ import UsersPage from './pages/UsersPage';
 import ChatPage from './pages/ChatPage';
 import ChatLoginPage from './pages/ChatLoginPage';
 import VideoConferencePage from './pages/VideoConferencePage';
+import PostsPage from './pages/PostsPage';
 import MainLayout from './components/MainLayout';
+
+// Helper to check token expiry
+const isTokenExpired = (token: string): boolean => {
+  try {
+    const payload = JSON.parse(atob(token.split('.')[1]));
+    // Buffer of 10 seconds
+    return Date.now() >= (payload.exp * 1000) - 10000;
+  } catch (e) {
+    return true;
+  }
+};
 
 // Protected Route component
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
   const token = localStorage.getItem('token');
-  if (!token) {
+
+  if (!token || isTokenExpired(token)) {
+    // Clear invalid token
+    localStorage.removeItem('token');
     return <Navigate to="/login" replace />;
   }
   return <>{children}</>;
@@ -67,6 +82,7 @@ function App() {
               <Route path="logs" element={<LogsPage />} />
               <Route path="groups" element={<GroupsPage />} />
               <Route path="users" element={<UsersPage />} />
+              <Route path="posts" element={<PostsPage />} />
             </Route>
 
             {/* Chat System Routes (Separate Authentication) */}

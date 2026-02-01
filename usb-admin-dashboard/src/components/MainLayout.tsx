@@ -12,14 +12,25 @@ import {
     LogoutOutlined,
     BellOutlined,
     MessageOutlined,
-    VideoCameraOutlined
+    FileTextOutlined
 } from '@ant-design/icons';
 import { message } from 'antd';
 import { useState, useEffect } from 'react';
 import VideoCallModal from './VideoCallModal';
 import signalRService from '../services/signalr';
+import { authApi } from '../services/api';
 
 const { Header, Sider, Content } = Layout;
+
+// Utility to parse JWT expiry
+const getTokenExpiry = (token: string): number | null => {
+    try {
+        const payload = JSON.parse(atob(token.split('.')[1]));
+        return payload.exp * 1000;
+    } catch (e) {
+        return null;
+    }
+};
 
 const MainLayout: React.FC = () => {
 
@@ -33,9 +44,7 @@ const MainLayout: React.FC = () => {
     const [isIncomingCall, setIsIncomingCall] = useState(false);
 
     useEffect(() => {
-        // Connect SignalR if not connected (handled by pages usually, but good to ensure)
-
-        // Listener for Global Incoming Calls
+        // Connect SignalR
         const onCallReceived = (data: any) => {
             console.log('Global Layout: Incoming call received:', data);
             setIncomingCallData(data);
@@ -46,11 +55,35 @@ const MainLayout: React.FC = () => {
 
         signalRService.onCallReceived(onCallReceived);
 
-        // Cleanup? SignalR service manages event listeners array, but we should be careful not to duplicate.
-        // Assuming signalRService handles single listener or we just add it once on mount.
+        // Token Renewal Logic
+        const renewToken = async () => {
+            try {
+                const token = localStorage.getItem('token');
+                if (!token) return;
+
+                const expiry = getTokenExpiry(token);
+                // If token expires in less than 10 minutes, renew it
+                if (expiry && expiry - Date.now() < 10 * 60 * 1000) {
+                    console.log('Renewing token...');
+                    const response = await authApi.renew();
+                    if (response.token) {
+                        localStorage.setItem('token', response.token);
+                        console.log('Token renewed successfully');
+                    }
+                }
+            } catch (error) {
+                console.error('Failed to renew token:', error);
+                // If renew fails (e.g., token already expired), let ProtectedRoute handle it (redirect)
+            }
+        };
+
+        // Check renewal every 5 minutes
+        const renewalInterval = setInterval(renewToken, 5 * 60 * 1000);
+        renewToken(); // Initial check
 
         return () => {
-            // Ideally remove listener
+            // Cleanup
+            clearInterval(renewalInterval);
         };
     }, []);
 
@@ -85,6 +118,11 @@ const MainLayout: React.FC = () => {
             key: '/dashboard/users',
             icon: <UserOutlined />,
             label: 'Users'
+        },
+        {
+            key: '/dashboard/posts',
+            icon: <FileTextOutlined />,
+            label: 'Posts'
         },
         {
             key: '/dashboard/logs',

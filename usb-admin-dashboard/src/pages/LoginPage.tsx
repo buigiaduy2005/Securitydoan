@@ -1,25 +1,30 @@
 import React, { useState } from 'react';
 import { Form, Input, Button, Card, Typography, message, Space } from 'antd';
-import { LockOutlined, UsbOutlined } from '@ant-design/icons';
+import { LockOutlined, UsbOutlined, UserOutlined } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
 import { authApi } from '../services/api';
 
 const { Title, Text } = Typography;
 
 const LoginPage: React.FC = () => {
+    const [username, setUsername] = useState('');
+    const [password, setPassword] = useState('');
     const [loading, setLoading] = useState(false);
+    const [messageApi, contextHolder] = message.useMessage();
     const navigate = useNavigate();
 
-    const onFinish = async (values: { password: string }) => {
+    const handleLogin = async () => {
         setLoading(true);
+
         try {
-            // Default username to 'admin' since we are only asking for password
-            const response = await authApi.login('admin', values.password);
-            localStorage.setItem('token', response.token);
-            message.success('Đăng nhập thành công!');
+            const data = await authApi.login(username, password);
+            localStorage.setItem('token', data.token);
+            localStorage.setItem('username', username); // Store username
+            messageApi.success('Đăng nhập thành công');
             navigate('/dashboard');
         } catch (error: any) {
-            message.error(error.response?.data?.message || 'Đăng nhập thất bại!');
+            console.error(error);
+            messageApi.error(error.response?.data?.message || 'Đăng nhập thất bại. Vui lòng kiểm tra lại thông tin.');
         } finally {
             setLoading(false);
         }
@@ -33,6 +38,7 @@ const LoginPage: React.FC = () => {
             alignItems: 'center',
             background: 'linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)',
         }}>
+            {contextHolder}
             <Card
                 style={{
                     width: 420,
@@ -56,18 +62,39 @@ const LoginPage: React.FC = () => {
 
                     <Form
                         name="login"
-                        onFinish={onFinish}
+                        onFinish={handleLogin}
                         autoComplete="off"
                         layout="vertical"
                     >
+                        <Form.Item
+                            name="username"
+                            rules={[{ required: true, message: 'Vui lòng nhập username!' }]}
+                        >
+                            <Input
+                                prefix={<UserOutlined style={{ color: 'rgba(255,255,255,0.5)' }} />}
+                                placeholder="Username"
+                                size="large"
+                                value={username}
+                                onChange={(e) => setUsername(e.target.value)}
+                                style={{
+                                    background: 'rgba(255,255,255,0.1)',
+                                    border: '1px solid rgba(255,255,255,0.2)',
+                                    borderRadius: 8,
+                                    color: 'white'
+                                }}
+                            />
+                        </Form.Item>
+
                         <Form.Item
                             name="password"
                             rules={[{ required: true, message: 'Vui lòng nhập password!' }]}
                         >
                             <Input.Password
                                 prefix={<LockOutlined style={{ color: 'rgba(255,255,255,0.5)' }} />}
-                                placeholder="Admin Password"
+                                placeholder="Password"
                                 size="large"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
                                 style={{
                                     background: 'rgba(255,255,255,0.1)',
                                     border: '1px solid rgba(255,255,255,0.2)',

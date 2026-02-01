@@ -5,7 +5,7 @@
 
 const { MongoClient } = require('mongodb');
 
-const uri = 'mongodb://localhost:27017';
+const uri = 'mongodb://192.168.203.139:27017/';
 const client = new MongoClient(uri);
 
 async function seedChatUsers() {
