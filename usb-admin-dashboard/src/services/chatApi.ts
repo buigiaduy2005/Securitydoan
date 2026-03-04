@@ -228,6 +228,11 @@ export const chatApi = {
     getPosts: async (): Promise<FeedPost[]> => {
         const response = await chatApiClient.get('/chat/posts');
         return response.data;
+    },
+
+    deletePost: async (postId: string) => {
+        const response = await chatApiClient.delete(`/chat/posts/${postId}`);
+        return response.data;
     }
 };
 

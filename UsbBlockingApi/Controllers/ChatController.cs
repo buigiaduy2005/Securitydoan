@@ -448,6 +448,22 @@ public class ChatController : ControllerBase
         }
     }
 
+    [HttpDelete("posts/{postId}")]
+    [Authorize(Roles = "Admin")] // Ensure only admins can delete posts
+    public async Task<IActionResult> DeletePost(string postId)
+    {
+        try
+        {
+            await _chatService.DeletePostAsync(postId);
+            return Ok(new { message = "Post deleted successfully" });
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error deleting post {PostId}", postId);
+            return BadRequest(new { error = ex.Message });
+        }
+    }
+
     /// <summary>
     /// Send a message (REST alternative to SignalR)
     /// </summary>

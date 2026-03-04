@@ -372,4 +372,16 @@ public class ChatService
             .Limit(limit)
             .ToListAsync();
     }
+
+    public async Task DeletePostAsync(string postId)
+    {
+        if (!MongoDB.Bson.ObjectId.TryParse(postId, out _))
+            throw new Exception("Invalid Post ID format");
+
+        var result = await _chatDb.FeedPosts.DeleteOneAsync(p => p.Id == postId);
+        if (result.DeletedCount == 0)
+        {
+            throw new Exception("Post not found");
+        }
+    }
 }

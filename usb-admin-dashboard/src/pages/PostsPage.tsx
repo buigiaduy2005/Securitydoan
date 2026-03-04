@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Table, Button, Modal, Form, Input, Card, Space, message, Image, Avatar, Typography, Upload } from 'antd';
-import { PlusOutlined, ReloadOutlined, UserOutlined, LikeOutlined, MessageOutlined, UploadOutlined } from '@ant-design/icons';
+import { Table, Button, Modal, Form, Input, Card, Space, message, Image, Avatar, Typography, Upload, Popconfirm } from 'antd';
+import { PlusOutlined, ReloadOutlined, UserOutlined, LikeOutlined, MessageOutlined, UploadOutlined, DeleteOutlined } from '@ant-design/icons';
 import { chatApi, type FeedPost } from '../services/chatApi';
 
 const { TextArea } = Input;
@@ -50,6 +50,17 @@ const PostsPage: React.FC = () => {
         }
     };
 
+    const handleDeletePost = async (postId: string) => {
+        try {
+            await chatApi.deletePost(postId);
+            messageApi.success('Đã xóa bài viết');
+            loadPosts();
+        } catch (error) {
+            console.error('Delete post error', error);
+            messageApi.error('Xóa bài viết thất bại');
+        }
+    };
+
     const columns = [
         {
             title: 'Tác giả',
@@ -96,6 +107,22 @@ const PostsPage: React.FC = () => {
             key: 'createdAt',
             width: 180,
             render: (date: string) => new Date(date).toLocaleString('vi-VN')
+        },
+        {
+            title: 'Hành động',
+            key: 'action',
+            width: 100,
+            render: (_: any, record: FeedPost) => (
+                <Popconfirm
+                    title="Xóa bài viết"
+                    description="Bạn có chắc chắn muốn xóa bài viết này không?"
+                    onConfirm={() => handleDeletePost(record.id)}
+                    okText="Có"
+                    cancelText="Không"
+                >
+                    <Button danger type="text" icon={<DeleteOutlined />}>Xóa</Button>
+                </Popconfirm>
+            )
         }
     ];
 
@@ -149,22 +176,11 @@ const PostsPage: React.FC = () => {
                             customRequest={async ({ file, onSuccess, onError }) => {
                                 try {
                                     const url = await chatApi.uploadImage(file as File);
-                                    // Construct full URL for preview if needed, but backend returns relative
-                                    // For display, we need base URL if not absolute. 
-                                    // Let's assume relative URL is fine if backend is same origin or handled.
-                                    // Actually, we need to pass the FULL URL or RELATIVE URL to the post.
-                                    // If backend returns '/uploads/x.jpg', we might need to prepend backend host if different.
-                                    // But frontend proxies or simply stores the string.
 
-                                    // Important: Get base URL from chatApi logic if possible, or just assume logic.
-                                    // For now, let's prepend backend URL if it starts with /.
-                                    const hostname = window.location.hostname;
-                                    const protocol = window.location.protocol;
-                                    const port = protocol === 'https:' ? 5001 : 5000;
-                                    const fullUrl = `${protocol}//${hostname}:${port}${url}`;
-
-                                    form.setFieldValue('imageUrl', fullUrl);
-                                    onSuccess?.(fullUrl);
+                                    // Use the relative URL directly. 
+                                    // Vite's proxy (in dev) or same-origin (in prod) will handle requests to /uploads
+                                    form.setFieldValue('imageUrl', url);
+                                    onSuccess?.(url);
                                     messageApi.success('Tải ảnh lên thành công');
                                 } catch (err) {
                                     console.error(err);
