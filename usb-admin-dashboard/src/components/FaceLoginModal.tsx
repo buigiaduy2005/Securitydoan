@@ -188,7 +188,7 @@ const FaceLoginModal: React.FC<FaceLoginModalProps> = ({ visible, onClose, onSuc
                             muted
                             width={400}
                             height={300}
-                            style={{ objectFit: 'cover' }}
+                            style={{ objectFit: 'cover', transform: 'scaleX(-1)' }}
                         />
                         {/* Status Overlay */}
                         <div style={{

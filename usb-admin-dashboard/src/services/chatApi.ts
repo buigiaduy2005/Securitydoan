@@ -10,11 +10,7 @@ const getBaseUrl = () => {
     if (import.meta.env.VITE_API_URL) {
         return import.meta.env.VITE_API_URL;
     }
-    const hostname = window.location.hostname;
-    const protocol = window.location.protocol;
-    // Use port 5001 for HTTPS, 5000 for HTTP
-    const port = protocol === 'https:' ? 5001 : 5000;
-    return `${protocol}//${hostname}:${port}/api`;
+    return '/api';
 };
 
 const chatApiClient = axios.create({
